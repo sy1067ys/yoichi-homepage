@@ -73,6 +73,7 @@ import sampleCard from "../assets/sample-card.jpg";
 import sampleWeb from "../assets/sample-web.jpg";
 import samplePackage from "../assets/sample-package.jpg";
 import focusProducts from "../assets/focus-products.jpg";
+import businessMatchingImg from "../assets/business-matching.jpg";
 
 const IconArrowRight = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>);
 const IconArrowLeft = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>);
@@ -998,6 +999,7 @@ const navLinks = [
   { label:"サービス", id:"services", main:true },
   { label:"制作サンプル", id:"works", main:true },
   { label:"自社ブランド", id:"brands", main:true },
+  { label:"ビジネスマッチング", id:"matching" },
   { label:"ご依頼の流れ", id:"flow", main:true },
   { label:"会社概要", id:"about", main:true },
   { label:"由来", id:"origin" },
@@ -1026,6 +1028,11 @@ export default function App() {
   const [formData, setFormData] = useState({ name:"", furigana:"", company:"", email:"", message:"" });
   const [formStatus, setFormStatus] = useState("idle"); // idle | sending | sent | error
   const handleFormChange = (key, val) => setFormData(p => ({ ...p, [key]: val }));
+  // ビジネスマッチングのボタンから、お問い合わせ欄に相談内容の見出しを入れて移動する
+  const startMatchingInquiry = (label) => {
+    setFormData(p => ({ ...p, message: p.message.startsWith("【") ? p.message : `【${label}】\n${p.message}` }));
+    document.getElementById("contact")?.scrollIntoView({ behavior:"smooth" });
+  };
   const handleFormSubmit = async () => {
     if (!formData.name || !formData.email || !formData.message) { alert("お名前・メールアドレス・お問い合わせ内容は必須です。"); return; }
     setFormStatus("sending");
@@ -1199,6 +1206,31 @@ export default function App() {
           </div>
           <div className="hm-brand-visual">
             <img src={focusProducts} alt="FOCUSのTシャツとパッケージ" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── ビジネスマッチング ── */}
+      <section id="matching" className="hm-section hm-match-section">
+        <div className="hm-wrap">
+          <div className="hm-match">
+            <div className="hm-match-text">
+              <p className="hm-match-en">BUSINESS MATCHING</p>
+              <h2 className="hm-match-title">ビジネスマッチング</h2>
+              <p className="hm-match-lead">課題に合う企業と、次の一歩へ。</p>
+              <p className="hm-match-sub">ご相談の整理から、企業のご紹介・進行確認まで。</p>
+              <div className="hm-match-tags">
+                {["業務改善ツール","内装・外構・設備","OEM・製造・包装"].map(t => (<span key={t}>{t}</span>))}
+              </div>
+              <div className="hm-match-actions">
+                <button className="hm-btn hm-btn-fill" onClick={() => startMatchingInquiry("ビジネスマッチング：紹介の相談")}>紹介を相談する</button>
+                <button className="hm-btn hm-btn-line" onClick={() => startMatchingInquiry("ビジネスマッチング：提携の相談")}>提携について相談する</button>
+                <p className="hm-match-note">見積・契約・導入は<br />紹介先企業が担当します。</p>
+              </div>
+            </div>
+            <div className="hm-match-img">
+              <img src={businessMatchingImg} alt="打ち合わせで図面と素材サンプルを確認する様子" />
+            </div>
           </div>
         </div>
       </section>
@@ -1547,6 +1579,28 @@ export default function App() {
         .hm-flow-desc{font-size:0.8rem;line-height:1.9;color:#6f6660;padding-left:62px;}
 
         /* CTA */
+        /* ビジネスマッチング */
+        .hm-match-section{padding:4rem 0;}
+        .hm-match{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center;background:linear-gradient(100deg,#f4ede6 0%,#efe6dd 100%);border:1px solid #e8ddd1;padding:2.4rem 2.4rem 2.4rem 2.6rem;}
+        .hm-match-en{font-size:0.78rem;letter-spacing:0.18em;color:${C.primary};margin-bottom:0.4rem;}
+        .hm-match-title{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:500;letter-spacing:0.06em;color:#2b2422;line-height:1.3;margin-bottom:0.5rem;}
+        .hm-match-lead{font-size:clamp(1.1rem,1.9vw,1.4rem);letter-spacing:0.08em;color:#2b2422;margin-bottom:0.5rem;}
+        .hm-match-sub{font-size:0.92rem;letter-spacing:0.06em;color:#4a413d;margin-bottom:1.3rem;}
+        .hm-match-tags{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.6rem;}
+        .hm-match-tags span{background:#e9ddd3;color:#4a3a35;font-size:0.84rem;letter-spacing:0.08em;padding:0.55rem 1.1rem;border-radius:3px;}
+        .hm-match-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0.9rem;}
+        .hm-match-note{font-size:0.72rem;line-height:1.7;color:#6f6660;letter-spacing:0.04em;}
+        .hm-match-img{overflow:hidden;box-shadow:0 14px 34px rgba(60,40,30,0.12);}
+        .hm-match-img img{width:100%;height:100%;aspect-ratio:770/418;object-fit:cover;}
+        @media(max-width:960px){
+          .hm-match{grid-template-columns:1fr;gap:1.8rem;padding:1.8rem 1.4rem;}
+          .hm-match-img{order:-1;}
+        }
+        @media(max-width:768px){
+          .hm-match-section{padding:2.5rem 0;}
+          .hm-match-actions .hm-btn{width:100%;}
+          .hm-match-tags span{font-size:0.78rem;padding:0.5rem 0.8rem;}
+        }
         .hm-cta{position:relative;overflow:hidden;background:${C.primary};text-align:center;padding:3.6rem 1.5rem;}
         .hm-cta-pattern{position:absolute;inset:0;color:#fff;opacity:0.12;pointer-events:none;}
         .hm-cta-title{font-size:clamp(1.3rem,2.8vw,1.9rem);color:#fff;letter-spacing:0.14em;margin-bottom:0.6rem;font-weight:500;}

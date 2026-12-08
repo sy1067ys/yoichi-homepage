@@ -77,6 +77,7 @@ import businessMatchingImg from "../assets/business-matching.jpg";
 import digitalSupportPhoto from "../assets/digital-support.webp";
 import DigitalSupportPage, { digitalSupportPath } from "./DigitalSupportPage";
 import BusinessMatchingPage, { businessMatchingPath, type MatchingInquiry } from "./BusinessMatchingPage";
+import ServiceNavigation from "./ServiceNavigation";
 import "./sample-gallery.css";
 
 const IconArrowRight = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>);
@@ -1000,15 +1001,13 @@ function DiagramSamplesPage({ onBack }) {
   );
 }
 
-type NavigationLink = { label: string; id: string; main?: boolean; href?: string };
+type NavigationLink = { label: string; id: string; main?: boolean };
 type SitePage = "home" | "digital-support" | "business-matching";
 
 const webAndAppServicesAvailable = false;
 
 const navLinks: NavigationLink[] = [
   { label:"サービス", id:"services", main:true },
-  { label:"ビジネスマッチング", id:"business-matching", main:true, href:businessMatchingPath },
-  { label:"デジタルサポート", id:"digital-support", main:true, href:digitalSupportPath },
   { label:"制作サンプル", id:"works", main:true },
   { label:"自社ブランド", id:"brands" },
   { label:"ご依頼の流れ", id:"flow" },
@@ -1105,11 +1104,16 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
 
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }); setMenuOpen(false); };
   const renderNavLink = (link: NavigationLink, className: string) => {
-    const href = link.href ?? (!isHome && link.id !== "contact" ? `/#${link.id}` : undefined);
-    if (href) {
-      return <a key={link.id} className={className} href={href} aria-current={sitePage === link.id ? "page" : undefined}>{link.label}</a>;
+    if (!isHome && link.id !== "contact") {
+      return <a key={link.id} className={className} href={`/#${link.id}`}>{link.label}</a>;
     }
     return <button key={link.id} type="button" className={className} onClick={() => scrollTo(link.id)}>{link.label}</button>;
+  };
+  const renderHeaderLink = (link: NavigationLink, className: string) => {
+    if (link.id === "services") {
+      return <ServiceNavigation key={link.id} currentPage={sitePage} summaryClassName={className} onSelect={() => setMenuOpen(false)} />;
+    }
+    return renderNavLink(link, className);
   };
 
   const originItems = [
@@ -1165,7 +1169,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
             <span>YOICHI</span>
           </a>
           <div className="nav-desktop">
-            {navLinks.filter(link => link.main).map(link => renderNavLink(link, "hm-navlink"))}
+            {navLinks.filter(link => link.main).map(link => renderHeaderLink(link, "hm-navlink"))}
             {renderNavLink(contactNavLink, "hm-btn hm-btn-fill hm-btn-sm")}
           </div>
           <button type="button" className="nav-hamburger" aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} style={{ background:"none", border:"none", cursor:"pointer", color:C.dark }}>
@@ -1174,7 +1178,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
         </nav>
         {menuOpen && (
           <div className="hm-mobile-menu">
-            {[...navLinks, contactNavLink].map(link => renderNavLink(link, "hm-mobile-link"))}
+            {[...navLinks, contactNavLink].map(link => renderHeaderLink(link, "hm-mobile-link"))}
           </div>
         )}
       </header>

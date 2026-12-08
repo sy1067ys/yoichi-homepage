@@ -1,0 +1,73 @@
+.hm-service-navigation {
+  position: relative;
+}
+
+.hm-service-navigation .hm-service-toggle {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  list-style: none;
+}
+
+.hm-service-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.hm-service-toggle::after {
+  width: .4rem;
+  height: .4rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  content: "";
+  transform: translateY(-.1rem) rotate(45deg);
+}
+
+.hm-service-navigation[open] .hm-service-toggle::after {
+  transform: translateY(.1rem) rotate(225deg);
+}
+
+.hm-service-menu {
+  min-width: 13rem;
+  padding: .35rem;
+  border: 1px solid #e8ddd1;
+  background: #fffefa;
+  list-style: none;
+}
+
+.nav-desktop .hm-service-menu {
+  position: absolute;
+  inset-block-start: calc(100% + .2rem);
+  inset-inline-start: 0;
+  box-shadow: 0 10px 25px rgba(58, 50, 48, .12);
+}
+
+.hm-service-menu a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: .5rem .75rem;
+  color: #3a3230;
+  font-size: .95rem;
+}
+
+.hm-service-menu a:hover,
+.hm-service-menu a[aria-current="page"] {
+  background: #f4ebe3;
+  color: #703c36;
+}
+
+.hm-service-menu a:focus-visible,
+.hm-service-toggle:focus-visible {
+  outline: 2px solid #8b4f47;
+  outline-offset: 2px;
+}
+
+.hm-mobile-menu .hm-service-toggle {
+  justify-content: space-between;
+}
+
+.hm-mobile-menu .hm-service-menu {
+  margin-block: .3rem .55rem;
+  margin-inline-start: .65rem;
+}

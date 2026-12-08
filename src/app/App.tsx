@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import yoichiLogo from "../assets/yoichi-logo.png";
 import meishiImg from "../assets/meishi.png";
 import sakuraBoxImg from "../assets/sakura-box-ad.png";
@@ -76,6 +76,8 @@ import focusProducts from "../assets/focus-products.jpg";
 import businessMatchingImg from "../assets/business-matching.jpg";
 import digitalSupportPhoto from "../assets/digital-support.webp";
 import DigitalSupportPage, { digitalSupportPath } from "./DigitalSupportPage";
+import BusinessMatchingPage, { businessMatchingPath, type MatchingInquiry } from "./BusinessMatchingPage";
+import "./sample-gallery.css";
 
 const IconArrowRight = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>);
 const IconArrowLeft = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>);
@@ -193,7 +195,7 @@ function FocusPage({ onBack }) {
         <div style={{ borderTop:`1px solid ${line}`, background:"#fafafa", padding:"5rem 1.5rem" }}>
           <div style={{ maxWidth:900, margin:"0 auto" }}>
             <p style={{ textAlign:"center", fontSize:"0.7rem", color:sub, letterSpacing:"0.4em", marginBottom:"3rem" }}>LOGO</p>
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))", gap:"1.5rem" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))", gap:"1.5rem" }}>
               <div style={{ background:"#fff", border:`1px solid ${line}`, padding:"3rem 1.5rem", display:"flex", flexDirection:"column", alignItems:"center", gap:"1.5rem" }}>
                 <img src={focusLogo} alt="FOCUS ロゴタイプ" style={{ width:"min(320px,90%)", height:"auto", display:"block" }} />
                 <p style={{ fontSize:"0.75rem", color:sub, letterSpacing:"0.15em" }}>ロゴタイプ</p>
@@ -274,7 +276,7 @@ function GoodsSamplesPage({ onBack }) {
         <div style={{ background:C.dark, padding:"4rem 1.5rem", position:"relative", overflow:"hidden" }}>
           <div style={{ position:"absolute", inset:0, color:C.primary, opacity:0.06 }}><YagasuriBg /></div>
           <div style={{ maxWidth:1100, margin:"0 auto", position:"relative", zIndex:1 }}>
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))", gap:"3rem", alignItems:"center" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,300px),1fr))", gap:"3rem", alignItems:"center" }}>
               <div>
                 <p style={{ fontSize:"0.75rem", color:C.accent, letterSpacing:"0.3em", marginBottom:"1rem" }}>GOODS DESIGN</p>
                 <h2 style={{ fontSize:"clamp(1.8rem,4vw,2.8rem)", fontFamily:"serif", fontWeight:400, color:C.bg, lineHeight:1.7, marginBottom:"1.5rem" }}>想いを込めた<br />オリジナル雑貨</h2>
@@ -298,7 +300,7 @@ function GoodsSamplesPage({ onBack }) {
               <h3 style={{ fontSize:"clamp(1.4rem,3vw,2rem)", fontFamily:"serif", fontWeight:400, color:C.dark, marginBottom:"1rem" }}>制作実績：アクリルキーホルダー</h3>
               <div style={{ width:48, height:3, background:C.accent, margin:"0 auto" }} />
             </div>
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(250px,1fr))", gap:"1.5rem", marginBottom:"3rem" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,250px),1fr))", gap:"1.5rem", marginBottom:"3rem" }}>
               {[
                 { title:"矢絣×YOICHIロゴ（丸型）", desc:"日本の伝統文様「矢絣」を背景に、YOICHIのブランドロゴを配置。和モダンな雰囲気を演出しています。" },
                 { title:"ゴールド×YOICHIロゴ（角型）", desc:"黒地にゴールドの矢絣模様とYOICHIロゴを組み合わせた高級感あるデザイン。特別なノベルティに最適です。" },
@@ -323,7 +325,7 @@ function GoodsSamplesPage({ onBack }) {
               <img src={goodsCollage} alt="YOICHIの雑貨デザインサンプル一覧" style={{ width:"100%", display:"block" }} />
             </div>
 
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:"1.5rem" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,280px),1fr))", gap:"1.5rem" }}>
               {goodsItems.map((item, i) => (
                 <div key={i} className="anim-item" style={{ background:C.white, border:`1px solid ${C.border}`, padding:"1.5rem", transition:"all 0.3s", position:"relative", overflow:"hidden" }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor=C.accent; e.currentTarget.style.transform="translateY(-4px)"; e.currentTarget.style.boxShadow="0 12px 32px rgba(0,0,0,0.1)"; }}
@@ -448,7 +450,7 @@ function AppSamplesPage({ onBack }) {
       <div style={{ padding:"7rem 1.5rem 5rem", maxWidth:1100, margin:"0 auto" }}>
         <SectionHeading en="APP DESIGN SAMPLES" ja="アプリデザインサンプル" />
         <p style={{ textAlign:"center", color:"#555", marginBottom:"4rem", lineHeight:1.9 }}>モバイルアプリのUIデザインサンプルです。<br />iOS・Android両対応のデザインを制作いたします。</p>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:"2rem" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,280px),1fr))", gap:"2rem" }}>
           {samples.map((s, i) => (
             <div key={i} className="anim-item" style={{ background:C.white, border:`1px solid ${C.border}`, overflow:"hidden", transition:"all 0.3s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor=C.accent; e.currentTarget.style.transform="translateY(-4px)"; e.currentTarget.style.boxShadow="0 12px 32px rgba(0,0,0,0.12)"; }}
@@ -608,7 +610,7 @@ function LogoSamplesPage({ onBack }) {
       <div style={{ padding:"7rem 1.5rem 5rem", maxWidth:1200, margin:"0 auto" }}>
         <SectionHeading en="LOGO DESIGN SAMPLES" ja="ロゴデザインサンプル" />
         <p style={{ textAlign:"center", color:"#555", marginBottom:"4rem", lineHeight:1.9 }}>さまざまな業種・テイストに対応したロゴデザインのサンプルです。<br />お客様のブランドに合わせたオリジナルロゴを制作いたします。</p>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:"2rem" }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,280px),1fr))", gap:"2rem" }}>
           {logos.map((l, i) => (
             <div key={i} style={{ background:C.white, border:`1px solid ${C.border}`, overflow:"hidden", transition:"all 0.3s" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor=C.accent; e.currentTarget.style.transform="translateY(-4px)"; e.currentTarget.style.boxShadow="0 12px 32px rgba(0,0,0,0.1)"; }}
@@ -691,7 +693,14 @@ function BannerSamplesPage({ onBack }) {
 }
 
 // ── サンプルページ ──
-function SamplesPage({ onBack }) {
+function SamplesPage({ onBack, onContact }: { onBack: () => void; onContact: () => void }) {
+  const [category, setCategory] = useState("すべて");
+  const categories: { label: string; tags: string[] }[] = [
+    { label:"すべて", tags:[] },
+    { label:"名刺・カード", tags:["名刺", "ショップカード", "招待状"] },
+    { label:"チラシ・ポスター", tags:["チラシ", "フライヤー", "ポスター", "メニュー"] },
+    { label:"パッケージ・ブランド", tags:["パッケージ", "ブランディング"] },
+  ];
   const allSamples = [
     { img: meishiSampleImg, tag:"名刺", title:"シンプルと高級感を両立したデザイン", desc:"Hair Salon向けのシンプルかつ高級感のある名刺デザイン。" },
     { img: sakuraBoxImg, tag:"パッケージ", title:"桜が届ける、春の贈りもの", desc:"春の季節に合わせた桜模様のギフトボックスデザイン。" },
@@ -707,44 +716,38 @@ function SamplesPage({ onBack }) {
     { img: sample10, tag:"チラシ", title:"ペットサロンチラシ", desc:"かわいさと信頼感を両立したペットサロンの広告デザイン。" },
     { img: meishiImg, tag:"名刺", title:"あなたの想いをこの一枚に", desc:"こだわりの名刺をYOICHIで。お客様のブランドを一枚に凝縮。" },
   ];
+  const activeTags = categories.find(item => item.label === category)?.tags;
+  const samples = activeTags?.length ? allSamples.filter(sample => activeTags.includes(sample.tag)) : allSamples;
   return (
-    <div className="page-animate" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Georgia','Hiragino Mincho ProN',serif", color:C.dark }}>
-      <header style={{ position:"fixed", top:0, left:0, right:0, zIndex:50, background:`${C.bg}f5`, backdropFilter:"blur(8px)", borderBottom:`2px solid ${C.primary}33` }}>
-        <nav style={{ maxWidth:1200, margin:"0 auto", padding:"1rem 1.5rem", display:"flex", alignItems:"center", gap:"1rem" }}>
-          <button onClick={onBack} style={{ background:"none", border:"none", cursor:"pointer", display:"flex", alignItems:"center", gap:"0.5rem", color:C.primary, fontSize:"0.9rem", letterSpacing:"0.1em" }}><IconArrowLeft /> ホームに戻る</button>
-          <div style={{ width:1, height:20, background:C.border }} />
-          <div style={{ display:"flex", alignItems:"center", gap:"0.6rem" }}><YoichiMark size={36} /><span style={{ fontSize:"1.2rem", fontWeight:700, letterSpacing:"0.2em" }}>YOICHI<span style={{ color:C.accent }}>.</span></span></div>
-          <span style={{ color:C.textMuted, fontSize:"0.85rem", letterSpacing:"0.15em" }}>/ SAMPLES</span>
+    <div className="sample-gallery">
+      <header className="sample-gallery-header">
+        <nav className="sample-gallery-wrap" aria-label="制作サンプルのナビゲーション">
+          <div className="sample-gallery-brand"><YoichiMark size={36} /><span>YOICHI</span></div>
+          <button type="button" onClick={onBack}>ホームに戻る</button>
         </nav>
       </header>
-
-      <div style={{ padding:"7rem 1.5rem 5rem", maxWidth:1200, margin:"0 auto" }}>
-        <SectionHeading en="IMAGE SAMPLES" ja="イメージサンプル" />
-        <p style={{ textAlign:"center", color:"#555", marginBottom:"4rem", lineHeight:1.9 }}>YOICHIが制作したデザインのイメージサンプルです。<br />実際の制作ではお客様のご要望に合わせてカスタマイズいたします。</p>
-
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(320px,1fr))", gap:"2rem" }}>
-          {allSamples.map((s, i) => (
-            <div key={i} className="anim-item" style={{ background:C.white, border:`1px solid ${C.border}`, overflow:"hidden", transition:"all 0.3s" }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor=C.accent; e.currentTarget.style.transform="translateY(-4px)"; e.currentTarget.style.boxShadow="0 12px 32px rgba(0,0,0,0.12)"; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor=C.border; e.currentTarget.style.transform="none"; e.currentTarget.style.boxShadow="none"; }}
-            >
-              <img src={s.img} alt={s.title} style={{ width:"100%", display:"block" }} />
-              <div style={{ padding:"1.2rem 1.5rem" }}>
-                <div style={{ display:"flex", alignItems:"center", gap:"0.5rem", marginBottom:"0.4rem" }}>
-                  <span style={{ background:C.accent, color:"#fff", fontSize:"0.65rem", padding:"0.15rem 0.5rem", letterSpacing:"0.08em" }}>{s.tag}</span>
-                  <span style={{ fontSize:"0.7rem", color:C.textMuted }}>SAMPLE {String(i+1).padStart(2,"0")}</span>
-                </div>
-                <h3 style={{ fontSize:"1rem", fontFamily:"serif", fontWeight:400, marginBottom:"0.3rem" }}>{s.title}</h3>
-                <p style={{ fontSize:"0.82rem", color:"#888", lineHeight:1.6 }}>{s.desc}</p>
-              </div>
-            </div>
+      <main className="sample-gallery-wrap sample-gallery-main">
+        <h1>制作サンプル</h1>
+        <p className="sample-gallery-intro">名刺、販促物、パッケージなどの制作イメージをご覧いただけます。</p>
+        <div className="sample-gallery-filters" role="group" aria-label="制作物の種類">
+          {categories.map(({ label }) => (
+            <button type="button" key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>
           ))}
         </div>
-      </div>
-
-      <footer style={{ borderTop:`1px solid ${C.border}`, padding:"2rem 1.5rem", textAlign:"center", background:C.dark, color:C.bg }}>
-        <p style={{ fontSize:"0.8rem", color:"#9ca3af", letterSpacing:"0.12em" }}>© 令和八年 YOICHI</p>
-      </footer>
+        <div className="sample-gallery-grid">
+          {samples.map(sample => (
+            <article className="sample-gallery-card" key={sample.title}>
+              <img src={sample.img} alt={sample.title} loading="lazy" />
+              <div>
+                <p className="sample-gallery-tag">{sample.tag}</p>
+                <h2>{sample.title}</h2>
+                <p>{sample.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <button type="button" className="sample-gallery-contact" onClick={onContact}>制作について相談する</button>
+      </main>
     </div>
   );
 }
@@ -786,7 +789,7 @@ function PackagePage({ onBack, onContact }) {
               心に残るパッケージデザインを制作いたします。
             </p>
 
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(260px,1fr))", gap:"1.5rem", marginBottom:"4rem" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,260px),1fr))", gap:"1.5rem", marginBottom:"4rem" }}>
               {[
                 { title:"オリジナルデザイン", desc:"ブランドの世界観を表現した唯一無二のパッケージをご提案します。" },
                 { title:"用途に合わせた提案", desc:"ギフト・食品・雑貨など、用途に応じた最適なデザインをご提案。" },
@@ -856,7 +859,7 @@ function MeishiPage({ onBack, onContact }) {
               こだわりの一枚を制作いたします。
             </p>
 
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(260px,1fr))", gap:"1.5rem", marginBottom:"4rem" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,260px),1fr))", gap:"1.5rem", marginBottom:"4rem" }}>
               {[
                 { title:"オリジナルデザイン", desc:"テンプレートではなく、お客様だけの唯一無二のデザインをご提案します。" },
                 { title:"レイアウト提案", desc:"用途・業種に合わせた最適なレイアウトをご提案いたします。" },
@@ -998,19 +1001,31 @@ function DiagramSamplesPage({ onBack }) {
 }
 
 type NavigationLink = { label: string; id: string; main?: boolean; href?: string };
+type SitePage = "home" | "digital-support" | "business-matching";
+
+const webAndAppServicesAvailable = false;
 
 const navLinks: NavigationLink[] = [
   { label:"サービス", id:"services", main:true },
+  { label:"ビジネスマッチング", id:"business-matching", main:true, href:businessMatchingPath },
   { label:"デジタルサポート", id:"digital-support", main:true, href:digitalSupportPath },
   { label:"制作サンプル", id:"works", main:true },
-  { label:"自社ブランド", id:"brands", main:true },
-  { label:"ビジネスマッチング", id:"matching" },
-  { label:"ご依頼の流れ", id:"flow", main:true },
+  { label:"自社ブランド", id:"brands" },
+  { label:"ご依頼の流れ", id:"flow" },
   { label:"会社概要", id:"about", main:true },
   { label:"由来", id:"origin" },
   { label:"SNS", id:"sns" },
 ];
 const contactNavLink = { label:"お問い合わせ", id:"contact" };
+const matchingInquiryOptions: Record<MatchingInquiry, { label: string; placeholder: string }> = {
+  referral: { label:"紹介のご相談", placeholder:"依頼したい内容・地域・希望時期をご記入ください" },
+  partnership: { label:"提携のご相談", placeholder:"対応できる分野や地域をご記入ください" },
+};
+const contactCopy = {
+  home: { title:"お問い合わせ", intro:"ご相談、お見積もりなど、お気軽にお問い合わせくださいませ", subject:"YOICHI" },
+  "digital-support": { title:"デジタルサポートのご相談", intro:"店舗名・所在地・お手伝いしてほしいことをお知らせください。", subject:"YOICHI・デジタルサポート事業" },
+  "business-matching": { title:"ビジネスマッチングのご相談", intro:"依頼先の紹介、または企業間の提携についてご相談いただけます。", subject:"YOICHI・ビジネスマッチング" },
+};
 
 function HomeHeading({ en, ja }) {
   return (
@@ -1021,11 +1036,21 @@ function HomeHeading({ en, ja }) {
   );
 }
 
-export default function App({ isDigitalSupport = false }: { isDigitalSupport?: boolean }) {
+export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
+  const isHome = sitePage === "home";
+  const isDigitalSupport = sitePage === "digital-support";
+  const isBusinessMatching = sitePage === "business-matching";
   const [page, setPage] = useState("home");
+  const requestedSection = useRef<string | null>(null);
   const goToPage = (p) => { setPage(p); };
+  const openHomeSection = (id: string) => {
+    requestedSection.current = id;
+    setPage("home");
+  };
   useEffect(() => {
-    const section = page === "home" ? document.getElementById(window.location.hash.slice(1)) : null;
+    const sectionId = requestedSection.current ?? window.location.hash.slice(1);
+    requestedSection.current = null;
+    const section = page === "home" ? document.getElementById(sectionId) : null;
     if (section) {
       section.scrollIntoView({ behavior:"instant" as ScrollBehavior });
       return;
@@ -1037,12 +1062,10 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
   const [hoveredSns, setHoveredSns] = useState(null);
   const [formData, setFormData] = useState({ name:"", furigana:"", company:"", email:"", message:"" });
   const [formStatus, setFormStatus] = useState("idle"); // idle | sending | sent | error
+  const [matchingInquiry, setMatchingInquiry] = useState<MatchingInquiry>("referral");
+  const { title: contactTitle, intro: contactIntro, subject: contactSubject } = contactCopy[sitePage];
+  const matchingOption = matchingInquiryOptions[matchingInquiry];
   const handleFormChange = (key, val) => setFormData(p => ({ ...p, [key]: val }));
-  // ビジネスマッチングのボタンから、お問い合わせ欄に相談内容の見出しを入れて移動する
-  const startMatchingInquiry = (label) => {
-    setFormData(p => ({ ...p, message: p.message.startsWith("【") ? p.message : `【${label}】\n${p.message}` }));
-    document.getElementById("contact")?.scrollIntoView({ behavior:"smooth" });
-  };
   const handleFormSubmit = async () => {
     if (!formData.name || !formData.email || !formData.message) { alert("お名前・メールアドレス・お問い合わせ内容は必須です。"); return; }
     setFormStatus("sending");
@@ -1051,9 +1074,7 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: isDigitalSupport
-            ? `【YOICHI・デジタルサポート事業】${formData.name}様からのお問い合わせ`
-            : `【YOICHI】${formData.name}様からのお問い合わせ`,
+          _subject: `【${contactSubject}${isBusinessMatching ? `・${matchingOption.label}` : ""}】${formData.name}様からのお問い合わせ`,
           "お名前": formData.name,
           "フリガナ": formData.furigana,
           "会社名": formData.company,
@@ -1066,25 +1087,27 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
     } catch { setFormStatus("error"); }
   };
 
-  if (page === "samples") return <SamplesPage onBack={() => goToPage("home")} />;
+  if (page === "samples") return <SamplesPage onBack={() => openHomeSection("works")} onContact={() => openHomeSection("contact")} />;
   if (page === "banners") return <BannerSamplesPage onBack={() => goToPage("home")} />;
   if (page === "logos") return <LogoSamplesPage onBack={() => goToPage("home")} />;
-  if (page === "uiux") return <UiuxSamplesPage onBack={() => goToPage("home")} />;
-  if (page === "websamples") return <WebSamplesPage onBack={() => goToPage("home")} />;
-  if (page === "appsamples") return <AppSamplesPage onBack={() => goToPage("home")} />;
+  if (webAndAppServicesAvailable) {
+    if (page === "uiux") return <UiuxSamplesPage onBack={() => goToPage("home")} />;
+    if (page === "websamples") return <WebSamplesPage onBack={() => goToPage("home")} />;
+    if (page === "appsamples") return <AppSamplesPage onBack={() => goToPage("home")} />;
+  }
   if (page === "templates") return <TemplateSamplesPage onBack={() => goToPage("home")} />;
   if (page === "goods") return <GoodsSamplesPage onBack={() => goToPage("home")} />;
   if (page === "layouts") return <LayoutSamplesPage onBack={() => goToPage("home")} />;
   if (page === "diagrams") return <DiagramSamplesPage onBack={() => goToPage("home")} />;
-  if (page === "meishi") return <MeishiPage onBack={() => goToPage("home")} onContact={() => { goToPage("home"); setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior:"smooth" }), 100); }} />;
-  if (page === "package") return <PackagePage onBack={() => goToPage("home")} onContact={() => { goToPage("home"); setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior:"smooth" }), 100); }} />;
+  if (page === "meishi") return <MeishiPage onBack={() => goToPage("home")} onContact={() => openHomeSection("contact")} />;
+  if (page === "package") return <PackagePage onBack={() => goToPage("home")} onContact={() => openHomeSection("contact")} />;
   if (page === "focus") return <FocusPage onBack={() => goToPage("home")} />;
 
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }); setMenuOpen(false); };
   const renderNavLink = (link: NavigationLink, className: string) => {
-    const href = link.href ?? (isDigitalSupport && link.id !== "contact" ? `/#${link.id}` : undefined);
+    const href = link.href ?? (!isHome && link.id !== "contact" ? `/#${link.id}` : undefined);
     if (href) {
-      return <a key={link.id} className={className} href={href} aria-current={isDigitalSupport && link.id === "digital-support" ? "page" : undefined}>{link.label}</a>;
+      return <a key={link.id} className={className} href={href} aria-current={sitePage === link.id ? "page" : undefined}>{link.label}</a>;
     }
     return <button key={link.id} type="button" className={className} onClick={() => scrollTo(link.id)}>{link.label}</button>;
   };
@@ -1100,14 +1123,19 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
 
   const serviceCards = [
     { title:"ブランド・広告デザイン", img:serviceBrand, pos:"center", desc:"事業の想いを、視覚的に伝えるブランドデザインを制作します。", links:[["ロゴ","logos"],["名刺","meishi"],["バナー","banners"]] },
-    { title:"Web・アプリ", img:serviceWeb, pos:"center", desc:"伝わる構成と美しいデザインで、使いやすいWeb・アプリを制作します。", links:[["Webサイト","websamples"],["UI/UX","uiux"],["アプリ","appsamples"]] },
+    ...(webAndAppServicesAvailable ? [{ title:"Web・アプリ", img:serviceWeb, pos:"center", desc:"伝わる構成と美しいデザインで、使いやすいWeb・アプリを制作します。", links:[["Webサイト","websamples"],["UI/UX","uiux"],["アプリ","appsamples"]] }] : []),
     { title:"パッケージ・商品デザイン", img:servicePackage, pos:"center", desc:"商品の魅力を引き立てる、オリジナルのパッケージや雑貨をデザインします。", links:[["パッケージ","package"],["雑貨","goods"]] },
     { title:"資料・図解デザイン", img:serviceDocument, pos:"center", desc:"複雑な情報を、わかりやすく美しく伝える資料・図解を制作します。", links:[["レイアウト","layouts"],["テンプレート","templates"],["図解","diagrams"]] },
   ];
   const sampleCards = [
-    { label:"名刺・ロゴ", img:sampleCard, pos:"center", page:"meishi" },
-    { label:"Webサイト", img:sampleWeb, pos:"center", page:"websamples" },
+    { label:"名刺デザイン", img:sampleCard, pos:"center", page:"meishi" },
     { label:"パッケージ", img:samplePackage, pos:"center", page:"package" },
+    { label:"図解デザイン", img:diagram01, pos:"center", page:"diagrams" },
+    ...(webAndAppServicesAvailable ? [{ label:"Webサイト", img:sampleWeb, pos:"center", page:"websamples" }] : []),
+  ];
+  const serviceLinks = [
+    { id:"matching", title:"ビジネスマッチング", url:businessMatchingPath, img:businessMatchingImg, description:"発注や外注の条件を伺い、対応できる企業をご紹介します。提携のご相談も承ります。" },
+    { id:"support", title:"デジタルサポート事業", url:digitalSupportPath, img:digitalSupportPhoto, description:"宇都宮市周辺の店舗で、SNSの告知画像づくり、パソコン操作、予約管理を対面でお手伝いします。" },
   ];
   const infoItems = [
     { title:"料金", text:"内容に応じてお見積もり", icon:(<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>) },
@@ -1128,7 +1156,7 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
       <header className="hm-header">
         <nav className="hm-wrap hm-nav" aria-label="メインメニュー">
           <a className="hm-logo" href="/" aria-label="YOICHI ホーム" onClick={event => {
-            if (!isDigitalSupport && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            if (isHome && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
               event.preventDefault();
               scrollTo("hero");
             }
@@ -1152,7 +1180,9 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
       </header>
 
       <main>
-      {isDigitalSupport ? <DigitalSupportPage /> : <>
+      {isDigitalSupport && <DigitalSupportPage />}
+      {isBusinessMatching && <BusinessMatchingPage onInquiry={setMatchingInquiry} />}
+      {isHome && <>
       {/* ── ヒーロー ── */}
       <section id="hero" className="hm-hero">
         <div className="hm-hero-pattern"><YagasuriBg /></div>
@@ -1161,14 +1191,14 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
             <p className="hm-eyebrow">OUR SERVICES<span /></p>
             <p className="hm-hero-kicker">YOICHIのお仕事</p>
             <h1 className="hm-hero-title">想いをカタチに。</h1>
-            <p className="hm-hero-lead">事業の魅力を、伝わるデザインへ。</p>
+            <p className="hm-hero-lead">デザイン制作、店舗向けデジタルサポート、条件に合う企業のご紹介。</p>
             <div className="hm-hero-btns cta-group">
-              <button className="hm-btn hm-btn-fill" onClick={() => scrollTo("contact")}>制作について相談する <IconArrowRight /></button>
-              <button className="hm-btn hm-btn-line" onClick={() => scrollTo("works")}>制作サンプルを見る</button>
+              <button className="hm-btn hm-btn-fill" onClick={() => scrollTo("services")}>サービスを見る</button>
+              <button className="hm-btn hm-btn-line" onClick={() => scrollTo("contact")}>お問い合わせ</button>
             </div>
           </div>
           <div className="hm-hero-visual">
-            <img src={heroProducts} alt="YOICHIが手がけるWebサイト・パッケージ・名刺・冊子のイメージ" />
+            <img src={heroProducts} alt="YOICHIが手がけるパッケージ・名刺・冊子のイメージ" />
           </div>
         </div>
       </section>
@@ -1176,11 +1206,11 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
       {/* ── お手伝いできること ── */}
       <section id="services" className="hm-section">
         <div className="hm-wrap">
-          <HomeHeading en="SERVICES" ja="お手伝いできること" />
+          <HomeHeading en="SERVICES" ja="YOICHIのサービス" />
           <div className="hm-svc-grid">
             {serviceCards.map(s => (
-              <div key={s.title} className="hm-svc" onClick={() => goToPage(s.links[0][1])}>
-                <div className="hm-svc-img"><img src={s.img} alt={s.title} style={{ objectPosition:s.pos, transform:s.zoom ? `scale(${s.zoom})` : undefined, transformOrigin:s.origin }} /></div>
+              <article key={s.title} className="hm-svc" onClick={() => goToPage(s.links[0][1])}>
+                <div className="hm-svc-img"><img src={s.img} alt="" style={{ objectPosition:s.pos }} loading="lazy" /></div>
                 <div className="hm-svc-body">
                   <h3>{s.title}</h3>
                   <p className="hm-svc-tags">
@@ -1189,21 +1219,23 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
                     ))}
                   </p>
                   <p className="hm-svc-desc">{s.desc}</p>
-                  <span className="hm-more">詳しく見る <span className="hm-arrow">→</span></span>
+                  <button type="button" className="hm-more hm-svc-more" onClick={event => { event.stopPropagation(); goToPage(s.links[0][1]); }}>サンプルを見る</button>
                 </div>
-              </div>
+              </article>
             ))}
-            <a className="hm-svc hm-svc-digital" href={digitalSupportPath}>
-              <div className="hm-svc-img"><img src={digitalSupportPhoto} alt="" width="1280" height="960" loading="lazy" /></div>
-              <div className="hm-svc-body">
-                <h3>デジタルサポート事業</h3>
-                <p className="hm-svc-tags">宇都宮市周辺の店舗向け</p>
-                <p className="hm-svc-desc">SNSの告知画像づくりやパソコン操作、予約管理を対面でお手伝いします。</p>
-                <span className="hm-more">詳しく見る</span>
-              </div>
-            </a>
           </div>
-          <p className="hm-note">その他のご要望も、お気軽にご相談ください。</p>
+          <div className="hm-svc-grid hm-service-links">
+            {serviceLinks.map(service => (
+              <a key={service.id} className="hm-svc" id={service.id} href={service.url}>
+                <div className="hm-svc-img"><img src={service.img} alt="" loading="lazy" /></div>
+                <div className="hm-svc-body">
+                  <h3>{service.title}</h3>
+                  <p className="hm-svc-desc">{service.description}</p>
+                  <span className="hm-more">詳しく見る</span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1213,16 +1245,16 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
           <HomeHeading en="SAMPLE" ja="制作サンプル" />
           <div className="hm-sample-grid">
             {sampleCards.map(s => (
-              <div key={s.label} className="hm-sample" onClick={() => goToPage(s.page)}>
-                <div className="hm-sample-img">
-                  <img src={s.img} alt={s.label} style={{ objectPosition:s.pos }} />
-                </div>
-                <div className="hm-sample-foot"><span>{s.label}</span><span className="hm-long-arrow" /></div>
-              </div>
+              <button key={s.label} type="button" className="hm-sample" onClick={() => goToPage(s.page)}>
+                <span className="hm-sample-img">
+                  <img src={s.img} alt="" style={{ objectPosition:s.pos }} loading="lazy" />
+                </span>
+                <span className="hm-sample-foot">{s.label}</span>
+              </button>
             ))}
           </div>
           <div style={{ textAlign:"center", marginTop:"2.5rem" }}>
-            <button className="hm-btn hm-btn-line" onClick={() => goToPage("samples")}>すべてのサンプルを見る <IconArrowRight /></button>
+            <button className="hm-btn hm-btn-line" onClick={() => goToPage("samples")}>制作サンプル一覧を見る</button>
           </div>
         </div>
       </section>
@@ -1243,35 +1275,10 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         </div>
       </section>
 
-      {/* ── ビジネスマッチング ── */}
-      <section id="matching" className="hm-section hm-match-section">
-        <div className="hm-wrap">
-          <div className="hm-match">
-            <div className="hm-match-text">
-              <p className="hm-match-en">BUSINESS MATCHING</p>
-              <h2 className="hm-match-title">ビジネスマッチング</h2>
-              <p className="hm-match-lead">課題に合う企業と、次の一歩へ。</p>
-              <p className="hm-match-sub">ご相談の整理から、企業のご紹介・進行確認まで。</p>
-              <div className="hm-match-tags">
-                {["業務改善ツール","内装・外構・設備","OEM・製造・包装"].map(t => (<span key={t}>{t}</span>))}
-              </div>
-              <div className="hm-match-actions">
-                <button className="hm-btn hm-btn-fill" onClick={() => startMatchingInquiry("ビジネスマッチング：紹介の相談")}>紹介を相談する</button>
-                <button className="hm-btn hm-btn-line" onClick={() => startMatchingInquiry("ビジネスマッチング：提携の相談")}>提携について相談する</button>
-                <p className="hm-match-note">見積・契約・導入は<br />紹介先企業が担当します。</p>
-              </div>
-            </div>
-            <div className="hm-match-img">
-              <img src={businessMatchingImg} alt="打ち合わせで図面と素材サンプルを確認する様子" />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── 料金・ご依頼について／ご依頼の流れ ── */}
       <section id="flow" className="hm-section">
         <div className="hm-wrap">
-          <HomeHeading en="PRICE & ORDER" ja="料金・ご依頼について" />
+          <HomeHeading en="PRICE & ORDER" ja="デザイン制作のご依頼について" />
           <div className="hm-info-grid">
             {infoItems.map(it => (
               <div key={it.title} className="hm-info">
@@ -1312,7 +1319,7 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         <div style={{ position:"absolute", top:0, left:0, right:0, height:1, background:`linear-gradient(to right,transparent,${C.accent}55,transparent)` }} />
         <div style={{ maxWidth:1200, margin:"0 auto", position:"relative" }}>
           <HomeHeading en="ABOUT US" ja="会社概要" />
-          <div className="about-grid" style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))", gap:"4rem", alignItems:"center" }}>
+          <div className="about-grid" style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,300px),1fr))", gap:"4rem", alignItems:"center" }}>
             <div style={{ borderLeft:`4px solid ${C.accent}`, paddingLeft:"1.5rem" }}>
               <p style={{ fontSize:"0.75rem", color:C.accent, letterSpacing:"0.3em", marginBottom:"0.8rem" }}>MANAGEMENT PHILOSOPHY</p>
               <h3 style={{ fontSize:"1.8rem", fontFamily:"serif", fontWeight:400, lineHeight:1.8, marginBottom:"1.5rem" }}>経営理念</h3>
@@ -1381,7 +1388,7 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
               </div>
             </div>
           </div>
-          <div className="letter-grid" style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))", gap:"2rem", marginBottom:"4rem" }}>
+          <div className="letter-grid" style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,280px),1fr))", gap:"2rem", marginBottom:"4rem" }}>
             {originItems.map((item,i) => (
               <div key={i} className="letter-card" style={{ background:C.white, border:`1px solid ${C.border}`, padding:"2rem", position:"relative", overflow:"hidden", transition:"box-shadow 0.3s" }} onMouseEnter={e => e.currentTarget.style.boxShadow="0 8px 28px rgba(0,0,0,0.08)"} onMouseLeave={e => e.currentTarget.style.boxShadow="none"}>
                 <div style={{ display:"flex", alignItems:"flex-end", gap:"0.75rem", marginBottom:"1rem" }}>
@@ -1449,13 +1456,13 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
       <section id="contact" style={{ padding:"5rem 1.5rem", background:C.white, position:"relative", overflow:"hidden" }}>
         <div style={{ position:"absolute", top:0, left:0, right:0, height:1, background:`linear-gradient(to right,transparent,${C.accent}55,transparent)` }} />
         <div style={{ maxWidth:1200, margin:"0 auto", position:"relative", zIndex:1 }}>
-          <HomeHeading en="CONTACT" ja={isDigitalSupport ? "デジタルサポートのご相談" : "お問い合わせ"} />
-          <p style={{ textAlign:"center", color:"#555", maxWidth:600, margin:"0 auto 3rem", lineHeight:1.9 }}>{isDigitalSupport ? "店舗名・所在地・お手伝いしてほしいことをお知らせください。" : "ご相談、お見積もりなど、お気軽にお問い合わせくださいませ"}</p>
+          <HomeHeading en="CONTACT" ja={contactTitle} />
+          <p style={{ textAlign:"center", color:"#555", maxWidth:600, margin:"0 auto 3rem", lineHeight:1.9 }}>{contactIntro}</p>
           <div className="contact-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"3rem", alignItems:"start" }}>
             <div style={{ display:"flex", flexDirection:"column", gap:"1.5rem" }}>
               <ContactCard icon={IconMail} title="メールアドレス"><a href="mailto:yoichi08107@gmail.com" style={{ color:"#555", textDecoration:"none", fontSize:"0.95rem", fontFamily:"'Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em" }}>yoichi08107@gmail.com</a></ContactCard>
               <ContactCard icon={IconPhone} title="代表携帯"><a href="tel:080-1360-7951" style={{ color:"#555", textDecoration:"none", fontSize:"0.95rem", fontFamily:"'Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em" }}>080-1360-7951</a></ContactCard>
-              {!isDigitalSupport && <a href="https://line.me/" target="_blank" rel="noopener noreferrer" style={{ textDecoration:"none", display:"block" }}>
+              {isHome && <a href="https://line.me/" target="_blank" rel="noopener noreferrer" style={{ textDecoration:"none", display:"block" }}>
                 <div style={{ display:"flex", gap:"1rem", background:"#06C755", padding:"1.5rem", position:"relative", overflow:"hidden", transition:"all 0.2s", cursor:"pointer" }}
                   onMouseEnter={e => { e.currentTarget.style.transform="translateY(-2px)"; e.currentTarget.style.boxShadow="0 6px 20px rgba(6,199,85,0.3)"; }}
                   onMouseLeave={e => { e.currentTarget.style.transform="none"; e.currentTarget.style.boxShadow="none"; }}
@@ -1473,17 +1480,26 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
             </div>
             <div style={{ background:C.bg, padding:"2rem", border:`2px solid ${C.border}`, position:"relative", overflow:"hidden" }}>
               <div style={{ display:"flex", flexDirection:"column", gap:"1.2rem", position:"relative" }}>
+                {isBusinessMatching && (
+                  <div>
+                    <label className="hm-contact-label" htmlFor="contact-inquiry">ご相談の種類</label>
+                    <select id="contact-inquiry" className="hm-contact-select" value={matchingInquiry} onChange={event => setMatchingInquiry(event.target.value as MatchingInquiry)}>
+                      <option value="referral">{matchingInquiryOptions.referral.label}</option>
+                      <option value="partnership">{matchingInquiryOptions.partnership.label}</option>
+                    </select>
+                  </div>
+                )}
                 {[
                   { key:"name", label:"お名前 *", type:"text", ph:"山田 太郎" },
                   { key:"furigana", label:"フリガナ", type:"text", ph:"ヤマダ タロウ" },
-                  { key:"company", label:isDigitalSupport ? "会社名・店舗名" : "会社名", type:"text", ph:isDigitalSupport ? "店舗名" : "株式会社〇〇" },
+                  { key:"company", label:isHome ? "会社名" : "会社名・店舗名", type:"text", ph:isHome ? "株式会社〇〇" : "会社名または店舗名" },
                   { key:"email", label:"メールアドレス *", type:"email", ph:"example@email.com" },
                 ].map(f => (
                   <div key={f.key}><label htmlFor={`contact-${f.key}`} style={{ display:"block", marginBottom:"0.5rem", letterSpacing:"0.1em", fontSize:"0.95rem" }}>{f.label}</label><input id={`contact-${f.key}`} type={f.type} placeholder={f.ph} value={formData[f.key]} onChange={e => handleFormChange(f.key, e.target.value)} style={{ width:"100%", padding:"0.75rem 1rem", border:`2px solid ${C.border}`, background:C.white, fontSize:"0.95rem", outline:"none", boxSizing:"border-box", transition:"border-color 0.2s", fontFamily:"inherit" }} onFocus={e => e.target.style.borderColor=C.accent} onBlur={e => e.target.style.borderColor=C.border} /></div>
                 ))}
-                <div><label htmlFor="contact-message" style={{ display:"block", marginBottom:"0.5rem", letterSpacing:"0.1em", fontSize:"0.95rem" }}>お問い合わせ内容 *</label><textarea id="contact-message" rows={5} placeholder={isDigitalSupport ? "所在地（市町村）と、ご相談内容をご記入ください" : "ご相談内容をご記入ください"} value={formData.message} onChange={e => handleFormChange("message", e.target.value)} style={{ width:"100%", padding:"0.75rem 1rem", border:`2px solid ${C.border}`, background:C.white, fontSize:"0.95rem", outline:"none", resize:"vertical", fontFamily:"inherit", boxSizing:"border-box", transition:"border-color 0.2s" }} onFocus={e => e.target.style.borderColor=C.accent} onBlur={e => e.target.style.borderColor=C.border} /></div>
-                {formStatus==="sent" && <p style={{ color:"#16a34a", fontSize:"0.9rem", textAlign:"center", padding:"0.5rem", background:"#f0fdf4", border:"1px solid #bbf7d0" }}>送信が完了しました。お問い合わせありがとうございます。</p>}
-                {formStatus==="error" && <p style={{ color:"#dc2626", fontSize:"0.9rem", textAlign:"center", padding:"0.5rem", background:"#fef2f2", border:"1px solid #fecaca" }}>送信に失敗しました。時間をおいて再度お試しください。</p>}
+                <div><label htmlFor="contact-message" style={{ display:"block", marginBottom:"0.5rem", letterSpacing:"0.1em", fontSize:"0.95rem" }}>お問い合わせ内容 *</label><textarea id="contact-message" rows={5} placeholder={isBusinessMatching ? matchingOption.placeholder : isDigitalSupport ? "所在地（市町村）と、ご相談内容をご記入ください" : "ご相談内容をご記入ください"} value={formData.message} onChange={e => handleFormChange("message", e.target.value)} style={{ width:"100%", padding:"0.75rem 1rem", border:`2px solid ${C.border}`, background:C.white, fontSize:"0.95rem", outline:"none", resize:"vertical", fontFamily:"inherit", boxSizing:"border-box", transition:"border-color 0.2s" }} onFocus={e => e.target.style.borderColor=C.accent} onBlur={e => e.target.style.borderColor=C.border} /></div>
+                {formStatus==="sent" && <p role="status" style={{ color:"#16a34a", fontSize:"0.9rem", textAlign:"center", padding:"0.5rem", background:"#f0fdf4", border:"1px solid #bbf7d0" }}>送信が完了しました。お問い合わせありがとうございます。</p>}
+                {formStatus==="error" && <p role="alert" style={{ color:"#dc2626", fontSize:"0.9rem", textAlign:"center", padding:"0.5rem", background:"#fef2f2", border:"1px solid #fecaca" }}>送信に失敗しました。時間をおいて再度お試しください。</p>}
                 <button onClick={handleFormSubmit} disabled={formStatus==="sending"} style={{ padding:"1rem", background:formStatus==="sending"?"#aaa":C.primary, color:"#fff", border:"none", cursor:formStatus==="sending"?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:"0.5rem", letterSpacing:"0.12em", fontSize:"0.95rem", fontFamily:"inherit", transition:"background 0.2s", opacity:formStatus==="sending"?0.7:1 }} onMouseEnter={e => { if(formStatus!=="sending") e.currentTarget.style.background=C.deep; }} onMouseLeave={e => { if(formStatus!=="sending") e.currentTarget.style.background=C.primary; }}><span>{formStatus==="sending"?"送信中...":"送信する"}</span>{formStatus!=="sending" && <IconArrowRight />}</button>
               </div>
             </div>
@@ -1518,6 +1534,8 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         .hm-wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem;width:100%;}
         .hm img{display:block;}
         .hm [id]{scroll-margin-top:68px;}
+        .hm-contact-label{display:block;margin-bottom:.5rem;font-size:.95rem;letter-spacing:.1em;}
+        .hm-contact-select{width:100%;padding:.75rem 1rem;border:2px solid ${C.border};background:${C.white};font:inherit;}
 
         /* ヘッダー */
         .hm-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,248,244,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #ebe3d8;}
@@ -1549,7 +1567,7 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         .hm-eyebrow span{display:block;width:48px;height:1px;background:#b9aea6;}
         .hm-hero-kicker{font-size:1.2rem;letter-spacing:0.18em;color:${C.dark};margin-bottom:0.6rem;}
         .hm-hero-title{font-size:clamp(2.1rem,4.3vw,3.7rem);white-space:nowrap;font-weight:500;letter-spacing:0.04em;line-height:1.3;color:#2b2422;margin-bottom:1rem;}
-        .hm-hero-lead{font-size:clamp(1.05rem,1.8vw,1.35rem);letter-spacing:0.12em;color:#3d3533;margin-bottom:2.4rem;}
+        .hm-hero-lead{font-size:clamp(1.05rem,1.7vw,1.25rem);letter-spacing:.065em;line-height:1.75;max-width:29rem;color:#3d3533;margin-bottom:2.4rem;}
         .hm-hero-btns{display:flex;flex-wrap:wrap;gap:1rem;}
         .hm-hero-visual{position:absolute;top:68px;right:0;bottom:0;width:74%;z-index:1;pointer-events:none;}
         .hm-hero-visual img{width:100%;height:100%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%);mask-image:linear-gradient(to right,transparent 0%,#000 28%);}
@@ -1564,11 +1582,13 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         .hm-note{text-align:center;color:#857a74;font-size:0.85rem;letter-spacing:0.08em;margin-top:2rem;}
 
         /* サービス */
-        .hm-svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
-        .hm-svc{display:grid;grid-template-columns:47% 1fr;background:#fff;border:1px solid #ece4d9;cursor:pointer;transition:box-shadow .3s,transform .3s;}
-        .hm-svc-digital{grid-column:1/-1;grid-template-columns:34% minmax(0,1fr);}
+        .hm-svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;}
+        .hm-svc{display:grid;grid-template-rows:auto 1fr;min-width:0;background:#fff;border:1px solid #ece4d9;cursor:pointer;transition:box-shadow .3s,transform .3s;}
+        .hm-service-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.4rem;}
+        .hm-service-links .hm-svc{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:1fr;}
+        .hm-service-links .hm-svc-img{min-height:11rem;aspect-ratio:auto;}
         .hm-svc:hover{box-shadow:0 14px 34px rgba(60,40,30,0.1);transform:translateY(-3px);}
-        .hm-svc-img{position:relative;overflow:hidden;min-height:230px;background:#f1ebe3;}
+        .hm-svc-img{position:relative;overflow:hidden;aspect-ratio:16/10;background:#f1ebe3;}
         .hm-svc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s;}
         
         .hm-svc-body{padding:1.5rem 1.4rem;display:flex;flex-direction:column;}
@@ -1576,15 +1596,14 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         .hm-svc-tags{font-size:0.8rem;color:#7a706a;letter-spacing:0.08em;margin-bottom:0.9rem;}
         .hm-svc-tags button{background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent;}
         .hm-svc-tags button:hover{color:${C.accent};border-bottom-color:${C.accent};}
-        .hm-svc-desc{font-size:0.84rem;line-height:1.95;color:#5a514c;margin-bottom:1.1rem;flex:1;}
+        .hm-svc-desc{font-size:.95rem;line-height:1.8;color:#5a514c;margin-bottom:1.1rem;flex:1;}
+        .hm-svc-more{align-self:flex-start;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;}
         .hm-more{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.82rem;letter-spacing:0.14em;color:${C.primary};}
-        .hm-arrow{transition:transform .25s;}
-        .hm-svc:hover .hm-arrow{transform:translateX(4px);}
 
         /* サンプル */
         .hm-sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
-        .hm-sample{cursor:pointer;}
-        .hm-sample-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f1ebe3;}
+        .hm-sample{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;}
+        .hm-sample-img{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#f1ebe3;}
         .hm-sample-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
         .hm-sample:hover .hm-sample-img img{transform:scale(1.04);}
         .hm-sample-foot{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 0.1rem;font-size:1rem;letter-spacing:0.14em;color:#2b2422;}
@@ -1617,28 +1636,6 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
         .hm-flow-desc{font-size:0.8rem;line-height:1.9;color:#6f6660;padding-left:62px;}
 
         /* CTA */
-        /* ビジネスマッチング */
-        .hm-match-section{padding:4rem 0;}
-        .hm-match{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center;background:linear-gradient(100deg,#f4ede6 0%,#efe6dd 100%);border:1px solid #e8ddd1;padding:2.4rem 2.4rem 2.4rem 2.6rem;}
-        .hm-match-en{font-size:0.78rem;letter-spacing:0.18em;color:${C.primary};margin-bottom:0.4rem;}
-        .hm-match-title{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:500;letter-spacing:0.06em;color:#2b2422;line-height:1.3;margin-bottom:0.5rem;}
-        .hm-match-lead{font-size:clamp(1.1rem,1.9vw,1.4rem);letter-spacing:0.08em;color:#2b2422;margin-bottom:0.5rem;}
-        .hm-match-sub{font-size:0.92rem;letter-spacing:0.06em;color:#4a413d;margin-bottom:1.3rem;}
-        .hm-match-tags{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.6rem;}
-        .hm-match-tags span{background:#e9ddd3;color:#4a3a35;font-size:0.84rem;letter-spacing:0.08em;padding:0.55rem 1.1rem;border-radius:3px;}
-        .hm-match-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0.9rem;}
-        .hm-match-note{font-size:0.72rem;line-height:1.7;color:#6f6660;letter-spacing:0.04em;}
-        .hm-match-img{overflow:hidden;box-shadow:0 14px 34px rgba(60,40,30,0.12);}
-        .hm-match-img img{width:100%;height:100%;aspect-ratio:770/418;object-fit:cover;}
-        @media(max-width:960px){
-          .hm-match{grid-template-columns:1fr;gap:1.8rem;padding:1.8rem 1.4rem;}
-          .hm-match-img{order:-1;}
-        }
-        @media(max-width:768px){
-          .hm-match-section{padding:2.5rem 0;}
-          .hm-match-actions .hm-btn{width:100%;}
-          .hm-match-tags span{font-size:0.78rem;padding:0.5rem 0.8rem;}
-        }
         .hm-cta{position:relative;overflow:hidden;background:${C.primary};text-align:center;padding:3.6rem 1.5rem;}
         .hm-cta-pattern{position:absolute;inset:0;color:#fff;opacity:0.12;pointer-events:none;}
         .hm-cta-title{font-size:clamp(1.3rem,2.8vw,1.9rem);color:#fff;letter-spacing:0.14em;margin-bottom:0.6rem;font-weight:500;}
@@ -1661,7 +1658,6 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
           .hm-hero-visual img{height:auto;aspect-ratio:1672/941;object-position:center;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 88%,transparent 100%);}
         }
         @media(max-width:960px){
-          .hm-svc-grid{grid-template-columns:1fr;}
           .hm-brand-grid{flex-direction:column;align-items:stretch;padding-bottom:0;}
           .hm-brand-text{max-width:none;}
           .hm-brand-visual{position:relative;width:auto;margin:1.5rem -1.5rem 0;}
@@ -1670,13 +1666,13 @@ export default function App({ isDigitalSupport = false }: { isDigitalSupport?: b
           .hm-flow-line{display:none;}
         }
         @media(max-width:768px){
+          .hm-hero-title{font-size:clamp(1.75rem,8vw,2.75rem);white-space:normal;}
           .hm-section{padding:3.5rem 0;}
           .hm-section-tight{padding-top:0.5rem;}
-          .hm-svc{grid-template-columns:1fr;}
-          .hm-svc-img{min-height:190px;}
+          .hm-svc-grid,.hm-service-links .hm-svc{grid-template-columns:1fr;}
+          .hm-service-links .hm-svc-img{aspect-ratio:16/10;}
           .hm-svc-body{padding:1.1rem 1rem;}
           .hm-svc-body h3{font-size:1rem;}
-          .hm-svc-desc{font-size:0.8rem;line-height:1.8;}
           .hm-sample-grid{grid-template-columns:1fr;gap:1rem;}
           .hm-info-grid{grid-template-columns:1fr;gap:0.8rem;}
           .hm-flow-grid{grid-template-columns:1fr;row-gap:1.2rem;}

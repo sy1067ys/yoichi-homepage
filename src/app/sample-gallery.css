@@ -1,0 +1,34 @@
+.sample-gallery {
+  min-height: 100vh;
+  background: #faf8f4;
+  color: #302623;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  line-height: 1.75;
+}
+
+.sample-gallery-wrap { width: min(calc(100% - 2.5rem), 68.75rem); margin-inline: auto; }
+.sample-gallery-header { position: sticky; top: 0; z-index: 1; background: #faf8f4; border-bottom: 1px solid #dccdc2; }
+.sample-gallery-header nav { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 4.25rem; }
+.sample-gallery-brand { display: flex; align-items: center; gap: .5rem; letter-spacing: .2em; }
+.sample-gallery-header button { color: #703c36; font-size: .925rem; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.sample-gallery-main { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.sample-gallery h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; line-height: 1.4; }
+.sample-gallery-intro { margin-top: .7rem; color: #62544e; }
+.sample-gallery-filters { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1.5rem; }
+.sample-gallery-filters button { padding: .5rem .85rem; min-height: 2.65rem; border: 1px solid #dccdc2; background: #fffefa; color: #49342d; font-size: .9rem; cursor: pointer; }
+.sample-gallery-filters button[aria-pressed="true"] { border-color: #8b4f47; background: #8b4f47; color: #fff; }
+.sample-gallery button:focus-visible { outline: 3px solid #8b4f47; outline-offset: 4px; }
+.sample-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.1rem; }
+.sample-gallery-card { background: #fffefa; border: 1px solid #dccdc2; min-width: 0; }
+.sample-gallery-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f3ece4; }
+.sample-gallery-card > div { padding: 1rem 1.2rem 1.25rem; }
+.sample-gallery-card p { color: #62544e; }
+.sample-gallery-card .sample-gallery-tag { color: #703c36; font-size: .875rem; }
+.sample-gallery-card h2 { margin-block: .25rem .45rem; font-size: 1.2rem; font-weight: 600; line-height: 1.5; }
+.sample-gallery-contact { margin-top: 1.8rem; min-height: 3rem; padding: .6rem 1.15rem; border: 1px solid #8b4f47; background: #8b4f47; color: #fff; cursor: pointer; }
+.sample-gallery-contact:hover, .sample-gallery-filters button[aria-pressed="true"]:hover { background: #703c36; }
+
+@media (max-width: 36rem) {
+  .sample-gallery-wrap { width: calc(100% - 2rem); }
+  .sample-gallery-filters { gap: .45rem; }
+}

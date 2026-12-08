@@ -3,4 +3,6 @@ import App from "./app/App.tsx";
 import "./styles/index.css";
 
 const root = document.getElementById("root")!;
-createRoot(root).render(<App isDigitalSupport={root.dataset.page === "digital-support"} />);
+const page = root.dataset.page;
+const sitePage = page === "digital-support" || page === "business-matching" ? page : "home";
+createRoot(root).render(<App sitePage={sitePage} />);

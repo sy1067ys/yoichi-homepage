@@ -35,6 +35,7 @@ export default defineConfig({
       input: {
         home: path.resolve(__dirname, 'index.html'),
         digitalSupport: path.resolve(__dirname, 'digital-support/index.html'),
+        businessMatching: path.resolve(__dirname, 'business-matching/index.html'),
       },
     },
   },

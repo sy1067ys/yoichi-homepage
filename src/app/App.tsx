@@ -74,6 +74,8 @@ import sampleWeb from "../assets/sample-web.jpg";
 import samplePackage from "../assets/sample-package.jpg";
 import focusProducts from "../assets/focus-products.jpg";
 import businessMatchingImg from "../assets/business-matching.jpg";
+import digitalSupportPhoto from "../assets/digital-support.webp";
+import DigitalSupportPage, { digitalSupportPath } from "./DigitalSupportPage";
 
 const IconArrowRight = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>);
 const IconArrowLeft = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>);
@@ -995,8 +997,11 @@ function DiagramSamplesPage({ onBack }) {
   );
 }
 
-const navLinks = [
+type NavigationLink = { label: string; id: string; main?: boolean; href?: string };
+
+const navLinks: NavigationLink[] = [
   { label:"サービス", id:"services", main:true },
+  { label:"デジタルサポート", id:"digital-support", main:true, href:digitalSupportPath },
   { label:"制作サンプル", id:"works", main:true },
   { label:"自社ブランド", id:"brands", main:true },
   { label:"ビジネスマッチング", id:"matching" },
@@ -1005,6 +1010,7 @@ const navLinks = [
   { label:"由来", id:"origin" },
   { label:"SNS", id:"sns" },
 ];
+const contactNavLink = { label:"お問い合わせ", id:"contact" };
 
 function HomeHeading({ en, ja }) {
   return (
@@ -1015,11 +1021,15 @@ function HomeHeading({ en, ja }) {
   );
 }
 
-export default function App() {
+export default function App({ isDigitalSupport = false }: { isDigitalSupport?: boolean }) {
   const [page, setPage] = useState("home");
   const goToPage = (p) => { setPage(p); };
-  // ページ切り替え後、必ず一番上から表示する（ホームに戻る時は元の位置処理が別途動作）
   useEffect(() => {
+    const section = page === "home" ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (section) {
+      section.scrollIntoView({ behavior:"instant" as ScrollBehavior });
+      return;
+    }
     window.scrollTo({ top:0, left:0, behavior:"instant" as ScrollBehavior });
   }, [page]);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1041,7 +1051,9 @@ export default function App() {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: `【YOICHI】${formData.name}様からのお問い合わせ`,
+          _subject: isDigitalSupport
+            ? `【YOICHI・デジタルサポート事業】${formData.name}様からのお問い合わせ`
+            : `【YOICHI】${formData.name}様からのお問い合わせ`,
           "お名前": formData.name,
           "フリガナ": formData.furigana,
           "会社名": formData.company,
@@ -1069,6 +1081,13 @@ export default function App() {
   if (page === "focus") return <FocusPage onBack={() => goToPage("home")} />;
 
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }); setMenuOpen(false); };
+  const renderNavLink = (link: NavigationLink, className: string) => {
+    const href = link.href ?? (isDigitalSupport && link.id !== "contact" ? `/#${link.id}` : undefined);
+    if (href) {
+      return <a key={link.id} className={className} href={href} aria-current={isDigitalSupport && link.id === "digital-support" ? "page" : undefined}>{link.label}</a>;
+    }
+    return <button key={link.id} type="button" className={className} onClick={() => scrollTo(link.id)}>{link.label}</button>;
+  };
 
   const originItems = [
     { letter:"Y", word:"Yume（夢）", desc:"お客様の夢やビジョンを共に描き、デザインの力で現実へと近づける存在でありたいという想いを込めています。" },
@@ -1107,28 +1126,33 @@ export default function App() {
 
       {/* ── ヘッダー ── */}
       <header className="hm-header">
-        <nav className="hm-wrap hm-nav">
-          <div className="hm-logo" onClick={() => scrollTo("hero")}>
+        <nav className="hm-wrap hm-nav" aria-label="メインメニュー">
+          <a className="hm-logo" href="/" aria-label="YOICHI ホーム" onClick={event => {
+            if (!isDigitalSupport && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              event.preventDefault();
+              scrollTo("hero");
+            }
+          }}>
             <YoichiMark size={50} />
             <span>YOICHI</span>
-          </div>
+          </a>
           <div className="nav-desktop">
-            {navLinks.filter(l => l.main).map(l => (<button key={l.id} className="hm-navlink" onClick={() => scrollTo(l.id)}>{l.label}</button>))}
-            <button className="hm-btn hm-btn-fill hm-btn-sm" onClick={() => scrollTo("contact")}>お問い合わせ</button>
+            {navLinks.filter(link => link.main).map(link => renderNavLink(link, "hm-navlink"))}
+            {renderNavLink(contactNavLink, "hm-btn hm-btn-fill hm-btn-sm")}
           </div>
-          <button className="nav-hamburger" onClick={() => setMenuOpen(!menuOpen)} style={{ background:"none", border:"none", cursor:"pointer", color:C.dark }}>
+          <button type="button" className="nav-hamburger" aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} style={{ background:"none", border:"none", cursor:"pointer", color:C.dark }}>
             {menuOpen ? <IconX /> : <IconMenu />}
           </button>
         </nav>
         {menuOpen && (
-          <div style={{ background:"#faf8f4", borderTop:"1px solid #e8e0d6", padding:"0.5rem 1.5rem 1rem" }}>
-            {[...navLinks, { label:"お問い合わせ", id:"contact" }].map(l => (
-              <button key={l.id} onClick={() => scrollTo(l.id)} style={{ display:"block", width:"100%", textAlign:"left", padding:"0.85rem 0", background:"none", border:"none", cursor:"pointer", fontSize:"0.98rem", letterSpacing:"0.12em", fontFamily:"inherit", color:C.dark, borderBottom:"1px solid #ece5db" }}>{l.label}</button>
-            ))}
+          <div className="hm-mobile-menu">
+            {[...navLinks, contactNavLink].map(link => renderNavLink(link, "hm-mobile-link"))}
           </div>
         )}
       </header>
 
+      <main>
+      {isDigitalSupport ? <DigitalSupportPage /> : <>
       {/* ── ヒーロー ── */}
       <section id="hero" className="hm-hero">
         <div className="hm-hero-pattern"><YagasuriBg /></div>
@@ -1169,6 +1193,15 @@ export default function App() {
                 </div>
               </div>
             ))}
+            <a className="hm-svc hm-svc-digital" href={digitalSupportPath}>
+              <div className="hm-svc-img"><img src={digitalSupportPhoto} alt="" width="1280" height="960" loading="lazy" /></div>
+              <div className="hm-svc-body">
+                <h3>デジタルサポート事業</h3>
+                <p className="hm-svc-tags">宇都宮市周辺の店舗向け</p>
+                <p className="hm-svc-desc">SNSの告知画像づくりやパソコン操作、予約管理を対面でお手伝いします。</p>
+                <span className="hm-more">詳しく見る</span>
+              </div>
+            </a>
           </div>
           <p className="hm-note">その他のご要望も、お気軽にご相談ください。</p>
         </div>
@@ -1412,16 +1445,17 @@ export default function App() {
         </div>
       </section>
 
+      </>}
       <section id="contact" style={{ padding:"5rem 1.5rem", background:C.white, position:"relative", overflow:"hidden" }}>
         <div style={{ position:"absolute", top:0, left:0, right:0, height:1, background:`linear-gradient(to right,transparent,${C.accent}55,transparent)` }} />
         <div style={{ maxWidth:1200, margin:"0 auto", position:"relative", zIndex:1 }}>
-          <HomeHeading en="CONTACT" ja="お問い合わせ" />
-          <p style={{ textAlign:"center", color:"#555", maxWidth:600, margin:"0 auto 3rem", lineHeight:1.9 }}>ご相談、お見積もりなど、お気軽にお問い合わせくださいませ</p>
+          <HomeHeading en="CONTACT" ja={isDigitalSupport ? "デジタルサポートのご相談" : "お問い合わせ"} />
+          <p style={{ textAlign:"center", color:"#555", maxWidth:600, margin:"0 auto 3rem", lineHeight:1.9 }}>{isDigitalSupport ? "店舗名・所在地・お手伝いしてほしいことをお知らせください。" : "ご相談、お見積もりなど、お気軽にお問い合わせくださいませ"}</p>
           <div className="contact-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"3rem", alignItems:"start" }}>
             <div style={{ display:"flex", flexDirection:"column", gap:"1.5rem" }}>
               <ContactCard icon={IconMail} title="メールアドレス"><a href="mailto:yoichi08107@gmail.com" style={{ color:"#555", textDecoration:"none", fontSize:"0.95rem", fontFamily:"'Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em" }}>yoichi08107@gmail.com</a></ContactCard>
               <ContactCard icon={IconPhone} title="代表携帯"><a href="tel:080-1360-7951" style={{ color:"#555", textDecoration:"none", fontSize:"0.95rem", fontFamily:"'Helvetica Neue',Arial,sans-serif", letterSpacing:"0.03em" }}>080-1360-7951</a></ContactCard>
-              <a href="https://line.me/" target="_blank" rel="noopener noreferrer" style={{ textDecoration:"none", display:"block" }}>
+              {!isDigitalSupport && <a href="https://line.me/" target="_blank" rel="noopener noreferrer" style={{ textDecoration:"none", display:"block" }}>
                 <div style={{ display:"flex", gap:"1rem", background:"#06C755", padding:"1.5rem", position:"relative", overflow:"hidden", transition:"all 0.2s", cursor:"pointer" }}
                   onMouseEnter={e => { e.currentTarget.style.transform="translateY(-2px)"; e.currentTarget.style.boxShadow="0 6px 20px rgba(6,199,85,0.3)"; }}
                   onMouseLeave={e => { e.currentTarget.style.transform="none"; e.currentTarget.style.boxShadow="none"; }}
@@ -1435,19 +1469,19 @@ export default function App() {
                     <p style={{ color:"rgba(255,255,255,0.7)", fontSize:"0.78rem", marginTop:"0.3rem" }}>友だち追加で簡単にやり取りできます →</p>
                   </div>
                 </div>
-              </a>
+              </a>}
             </div>
             <div style={{ background:C.bg, padding:"2rem", border:`2px solid ${C.border}`, position:"relative", overflow:"hidden" }}>
               <div style={{ display:"flex", flexDirection:"column", gap:"1.2rem", position:"relative" }}>
                 {[
                   { key:"name", label:"お名前 *", type:"text", ph:"山田 太郎" },
                   { key:"furigana", label:"フリガナ", type:"text", ph:"ヤマダ タロウ" },
-                  { key:"company", label:"会社名", type:"text", ph:"株式会社〇〇" },
+                  { key:"company", label:isDigitalSupport ? "会社名・店舗名" : "会社名", type:"text", ph:isDigitalSupport ? "店舗名" : "株式会社〇〇" },
                   { key:"email", label:"メールアドレス *", type:"email", ph:"example@email.com" },
                 ].map(f => (
-                  <div key={f.key}><label style={{ display:"block", marginBottom:"0.5rem", letterSpacing:"0.1em", fontSize:"0.95rem" }}>{f.label}</label><input type={f.type} placeholder={f.ph} value={formData[f.key]} onChange={e => handleFormChange(f.key, e.target.value)} style={{ width:"100%", padding:"0.75rem 1rem", border:`2px solid ${C.border}`, background:C.white, fontSize:"0.95rem", outline:"none", boxSizing:"border-box", transition:"border-color 0.2s", fontFamily:"inherit" }} onFocus={e => e.target.style.borderColor=C.accent} onBlur={e => e.target.style.borderColor=C.border} /></div>
+                  <div key={f.key}><label htmlFor={`contact-${f.key}`} style={{ display:"block", marginBottom:"0.5rem", letterSpacing:"0.1em", fontSize:"0.95rem" }}>{f.label}</label><input id={`contact-${f.key}`} type={f.type} placeholder={f.ph} value={formData[f.key]} onChange={e => handleFormChange(f.key, e.target.value)} style={{ width:"100%", padding:"0.75rem 1rem", border:`2px solid ${C.border}`, background:C.white, fontSize:"0.95rem", outline:"none", boxSizing:"border-box", transition:"border-color 0.2s", fontFamily:"inherit" }} onFocus={e => e.target.style.borderColor=C.accent} onBlur={e => e.target.style.borderColor=C.border} /></div>
                 ))}
-                <div><label style={{ display:"block", marginBottom:"0.5rem", letterSpacing:"0.1em", fontSize:"0.95rem" }}>お問い合わせ内容 *</label><textarea rows={5} placeholder="ご相談内容をご記入ください" value={formData.message} onChange={e => handleFormChange("message", e.target.value)} style={{ width:"100%", padding:"0.75rem 1rem", border:`2px solid ${C.border}`, background:C.white, fontSize:"0.95rem", outline:"none", resize:"vertical", fontFamily:"inherit", boxSizing:"border-box", transition:"border-color 0.2s" }} onFocus={e => e.target.style.borderColor=C.accent} onBlur={e => e.target.style.borderColor=C.border} /></div>
+                <div><label htmlFor="contact-message" style={{ display:"block", marginBottom:"0.5rem", letterSpacing:"0.1em", fontSize:"0.95rem" }}>お問い合わせ内容 *</label><textarea id="contact-message" rows={5} placeholder={isDigitalSupport ? "所在地（市町村）と、ご相談内容をご記入ください" : "ご相談内容をご記入ください"} value={formData.message} onChange={e => handleFormChange("message", e.target.value)} style={{ width:"100%", padding:"0.75rem 1rem", border:`2px solid ${C.border}`, background:C.white, fontSize:"0.95rem", outline:"none", resize:"vertical", fontFamily:"inherit", boxSizing:"border-box", transition:"border-color 0.2s" }} onFocus={e => e.target.style.borderColor=C.accent} onBlur={e => e.target.style.borderColor=C.border} /></div>
                 {formStatus==="sent" && <p style={{ color:"#16a34a", fontSize:"0.9rem", textAlign:"center", padding:"0.5rem", background:"#f0fdf4", border:"1px solid #bbf7d0" }}>送信が完了しました。お問い合わせありがとうございます。</p>}
                 {formStatus==="error" && <p style={{ color:"#dc2626", fontSize:"0.9rem", textAlign:"center", padding:"0.5rem", background:"#fef2f2", border:"1px solid #fecaca" }}>送信に失敗しました。時間をおいて再度お試しください。</p>}
                 <button onClick={handleFormSubmit} disabled={formStatus==="sending"} style={{ padding:"1rem", background:formStatus==="sending"?"#aaa":C.primary, color:"#fff", border:"none", cursor:formStatus==="sending"?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:"0.5rem", letterSpacing:"0.12em", fontSize:"0.95rem", fontFamily:"inherit", transition:"background 0.2s", opacity:formStatus==="sending"?0.7:1 }} onMouseEnter={e => { if(formStatus!=="sending") e.currentTarget.style.background=C.deep; }} onMouseLeave={e => { if(formStatus!=="sending") e.currentTarget.style.background=C.primary; }}><span>{formStatus==="sending"?"送信中...":"送信する"}</span>{formStatus!=="sending" && <IconArrowRight />}</button>
@@ -1457,6 +1491,7 @@ export default function App() {
         </div>
       </section>
 
+      </main>
       <footer className="hm-footer">
         <div className="hm-wrap" style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:"1.4rem" }}>
           <div className="hm-footer-brand">
@@ -1466,9 +1501,7 @@ export default function App() {
             <span className="hm-footer-copy">想いをカタチに</span>
           </div>
           <div className="footer-links" style={{ display:"flex", gap:"1.6rem", flexWrap:"wrap", justifyContent:"center" }}>
-            {[...navLinks,{ label:"お問い合わせ", id:"contact" }].map(l => (
-              <button key={l.id} onClick={() => scrollTo(l.id)} className="hm-footer-link">{l.label}</button>
-            ))}
+            {[...navLinks, contactNavLink].map(link => renderNavLink(link, "hm-footer-link"))}
           </div>
           <div style={{ display:"flex", gap:"0.8rem" }}>
             {[{ href:"https://www.instagram.com/", Icon:IconInstagram },{ href:"https://twitter.com/", Icon:IconTwitter },{ href:"https://www.tiktok.com/", Icon:IconTikTok }].map(({ href, Icon }) => (
@@ -1484,6 +1517,7 @@ export default function App() {
         .hm{font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;}
         .hm-wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem;width:100%;}
         .hm img{display:block;}
+        .hm [id]{scroll-margin-top:68px;}
 
         /* ヘッダー */
         .hm-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,248,244,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #ebe3d8;}
@@ -1491,7 +1525,10 @@ export default function App() {
         .hm-logo{display:flex;align-items:center;gap:0.6rem;cursor:pointer;}
         .hm-logo span{font-size:1.3rem;letter-spacing:0.28em;font-weight:500;}
         .hm-navlink{background:none;border:none;cursor:pointer;font-family:inherit;font-size:0.85rem;letter-spacing:0.14em;color:#5a514c;transition:color .2s;}
-        .hm-navlink:hover{color:${C.accent};}
+        .hm-navlink:hover,.hm-navlink[aria-current="page"]{color:${C.accent};}
+        .hm-mobile-menu{background:#faf8f4;border-top:1px solid #e8e0d6;padding:0.5rem 1.5rem 1rem;max-height:calc(100dvh - 68px);overflow-y:auto;}
+        .hm-mobile-link{display:block;width:100%;text-align:left;padding:0.85rem 0;background:none;border:0;border-bottom:1px solid #ece5db;cursor:pointer;font:inherit;font-size:0.98rem;letter-spacing:0.12em;color:${C.dark};}
+        .hm-mobile-link[aria-current="page"]{color:${C.primary};}
 
         /* ボタン */
         .hm-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;padding:0.95rem 1.7rem;font-family:inherit;font-size:0.9rem;letter-spacing:0.14em;cursor:pointer;transition:all .25s;border:1px solid ${C.primary};}
@@ -1529,6 +1566,7 @@ export default function App() {
         /* サービス */
         .hm-svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
         .hm-svc{display:grid;grid-template-columns:47% 1fr;background:#fff;border:1px solid #ece4d9;cursor:pointer;transition:box-shadow .3s,transform .3s;}
+        .hm-svc-digital{grid-column:1/-1;grid-template-columns:34% minmax(0,1fr);}
         .hm-svc:hover{box-shadow:0 14px 34px rgba(60,40,30,0.1);transform:translateY(-3px);}
         .hm-svc-img{position:relative;overflow:hidden;min-height:230px;background:#f1ebe3;}
         .hm-svc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s;}
@@ -1613,7 +1651,7 @@ export default function App() {
         .hm-footer-rule{width:40px;height:1px;background:#b9aea6;}
         .hm-footer-copy{font-size:0.88rem;letter-spacing:0.16em;color:#5a514c;}
         .hm-footer-link{background:none;border:none;cursor:pointer;font-family:inherit;font-size:0.82rem;letter-spacing:0.12em;color:#7a706a;}
-        .hm-footer-link:hover{color:${C.accent};}
+        .hm-footer-link:hover,.hm-footer-link[aria-current="page"]{color:${C.accent};}
 
         @media(max-width:1100px){
           .hm-hero-grid{flex-direction:column;align-items:stretch;min-height:0;padding-top:2.5rem;padding-bottom:0;}
@@ -1674,11 +1712,13 @@ export default function App() {
         .page-animate .anim-item:nth-child(8){animation-delay:0.8s;}
         .page-animate .anim-item:nth-child(9){animation-delay:0.9s;}
         .page-animate .anim-item:nth-child(10){animation-delay:1.0s;}
-        .nav-desktop{display:flex;align-items:center;gap:1.8rem;}
+        .nav-desktop{display:flex;align-items:center;gap:clamp(0.9rem,2vw,1.8rem);white-space:nowrap;}
         .nav-hamburger{display:none!important;}
-        @media(max-width:768px){
+        @media(max-width:940px){
           .nav-desktop{display:none!important;}
           .nav-hamburger{display:flex!important;}
+        }
+        @media(max-width:768px){
           .hero-lockup{flex-direction:column!important;align-items:flex-start!important;gap:1rem!important;}
           .section-inner{padding:3rem 1rem!important;}
           .about-grid{grid-template-columns:1fr!important;gap:2rem!important;}

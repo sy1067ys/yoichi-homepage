@@ -30,6 +30,14 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        home: path.resolve(__dirname, 'index.html'),
+        digitalSupport: path.resolve(__dirname, 'digital-support/index.html'),
+      },
+    },
+  },
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],

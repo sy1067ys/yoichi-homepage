@@ -78,6 +78,7 @@ import digitalSupportPhoto from "../assets/digital-support.webp";
 import DigitalSupportPage, { digitalSupportPath } from "./DigitalSupportPage";
 import BusinessMatchingPage, { businessMatchingPath, type MatchingInquiry } from "./BusinessMatchingPage";
 import ServiceNavigation from "./ServiceNavigation";
+import PhilosophyPage, { philosophyPath } from "./PhilosophyPage";
 import "./sample-gallery.css";
 
 const IconArrowRight = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>);
@@ -1002,7 +1003,7 @@ function DiagramSamplesPage({ onBack }) {
 }
 
 type NavigationLink = { label: string; id: string; main?: boolean };
-type SitePage = "home" | "digital-support" | "business-matching";
+type SitePage = "home" | "digital-support" | "business-matching" | "philosophy";
 
 const webAndAppServicesAvailable = false;
 
@@ -1039,6 +1040,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
   const isHome = sitePage === "home";
   const isDigitalSupport = sitePage === "digital-support";
   const isBusinessMatching = sitePage === "business-matching";
+  const isPhilosophy = sitePage === "philosophy";
   const [page, setPage] = useState("home");
   const requestedSection = useRef<string | null>(null);
   const goToPage = (p) => { setPage(p); };
@@ -1062,7 +1064,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
   const [formData, setFormData] = useState({ name:"", furigana:"", company:"", email:"", message:"" });
   const [formStatus, setFormStatus] = useState("idle"); // idle | sending | sent | error
   const [matchingInquiry, setMatchingInquiry] = useState<MatchingInquiry>("referral");
-  const { title: contactTitle, intro: contactIntro, subject: contactSubject } = contactCopy[sitePage];
+  const { title: contactTitle, intro: contactIntro, subject: contactSubject } = contactCopy[isPhilosophy ? "home" : sitePage];
   const matchingOption = matchingInquiryOptions[matchingInquiry];
   const handleFormChange = (key, val) => setFormData(p => ({ ...p, [key]: val }));
   const handleFormSubmit = async () => {
@@ -1104,7 +1106,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
 
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }); setMenuOpen(false); };
   const renderNavLink = (link: NavigationLink, className: string) => {
-    if (!isHome && link.id !== "contact") {
+    if (!isHome && (link.id !== "contact" || isPhilosophy)) {
       return <a key={link.id} className={className} href={`/#${link.id}`}>{link.label}</a>;
     }
     return <button key={link.id} type="button" className={className} onClick={() => scrollTo(link.id)}>{link.label}</button>;
@@ -1186,6 +1188,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
       <main>
       {isDigitalSupport && <DigitalSupportPage />}
       {isBusinessMatching && <BusinessMatchingPage onInquiry={setMatchingInquiry} />}
+      {isPhilosophy && <PhilosophyPage />}
       {isHome && <>
       {/* ── ヒーロー ── */}
       <section id="hero" className="hm-hero">
@@ -1334,6 +1337,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
                 <span className="philosophy-sep" style={{ color:C.accent, fontSize:"0.8rem" }}>／</span>
                 <p style={{ fontSize:"clamp(0.95rem,2vw,1.25rem)", fontFamily:"serif", fontWeight:400, lineHeight:1.8, color:C.dark, whiteSpace:"nowrap", margin:0 }}>ひらめきで笑顔に</p>
               </div>
+              <a className="hm-btn hm-btn-line hm-btn-sm hm-philosophy-link" href={philosophyPath}>企業理念を読む</a>
               <h4 style={{ fontSize:"1.2rem", fontFamily:"serif", fontWeight:400, color:C.dark, letterSpacing:"0.15em", marginBottom:"1rem" }}>ご挨拶</h4>
               {["私たちYOICHIは、「想いをカタチに」をモットーに、お客様一人ひとりの想いをデザインとしてカタチにしています。","私たちの提供する商品・サービスは、その一つ一つに心を込め、お客様と共に作り上げる一つの芸術作品です。","お客様との出会いは私たちにとって新たな物語の始まりです。それぞれのお客様のビジョンを理解し、共に創造する過程は私たちにとって大きなやりがいであり、誇りです。","お客様の夢を実現するために、私たちは常に全力を尽くします。共に歩む中で築かれる信頼と絆は、私たちの大切な財産です。","これからも、お客様と共に新しい価値観を生み出し、感動を共有できる瞬間を創り続けていきます。"].map((p,i) => (<p key={i} style={{ color:"#555", lineHeight:2, marginBottom:"1rem", fontSize:"0.95rem" }}>{p}</p>))}
               <div style={{ background:C.bg, padding:"1.5rem", borderLeft:`2px solid ${C.accent}`, marginTop:"1.5rem" }}>
@@ -1457,7 +1461,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
       </section>
 
       </>}
-      <section id="contact" style={{ padding:"5rem 1.5rem", background:C.white, position:"relative", overflow:"hidden" }}>
+      {!isPhilosophy && <section id="contact" style={{ padding:"5rem 1.5rem", background:C.white, position:"relative", overflow:"hidden" }}>
         <div style={{ position:"absolute", top:0, left:0, right:0, height:1, background:`linear-gradient(to right,transparent,${C.accent}55,transparent)` }} />
         <div style={{ maxWidth:1200, margin:"0 auto", position:"relative", zIndex:1 }}>
           <HomeHeading en="CONTACT" ja={contactTitle} />
@@ -1509,7 +1513,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       </main>
       <footer className="hm-footer">
@@ -1522,6 +1526,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
           </div>
           <div className="footer-links" style={{ display:"flex", gap:"1.6rem", flexWrap:"wrap", justifyContent:"center" }}>
             {[...navLinks, contactNavLink].map(link => renderNavLink(link, "hm-footer-link"))}
+            <a className="hm-footer-link" href={philosophyPath} aria-current={isPhilosophy ? "page" : undefined}>企業理念</a>
           </div>
           <div style={{ display:"flex", gap:"0.8rem" }}>
             {[{ href:"https://www.instagram.com/", Icon:IconInstagram },{ href:"https://twitter.com/", Icon:IconTwitter },{ href:"https://www.tiktok.com/", Icon:IconTikTok }].map(({ href, Icon }) => (
@@ -1540,6 +1545,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
         .hm [id]{scroll-margin-top:68px;}
         .hm-contact-label{display:block;margin-bottom:.5rem;font-size:.95rem;letter-spacing:.1em;}
         .hm-contact-select{width:100%;padding:.75rem 1rem;border:2px solid ${C.border};background:${C.white};font:inherit;}
+        .hm-philosophy-link{margin-bottom:1.5rem;}
 
         /* ヘッダー */
         .hm-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,248,244,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #ebe3d8;}

@@ -36,6 +36,7 @@ export default defineConfig({
         home: path.resolve(__dirname, 'index.html'),
         digitalSupport: path.resolve(__dirname, 'digital-support/index.html'),
         businessMatching: path.resolve(__dirname, 'business-matching/index.html'),
+        philosophy: path.resolve(__dirname, 'philosophy/index.html'),
       },
     },
   },

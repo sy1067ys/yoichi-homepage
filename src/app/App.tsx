@@ -1006,11 +1006,13 @@ type NavigationLink = { label: string; id: string; main?: boolean };
 type SitePage = "home" | "digital-support" | "business-matching" | "philosophy";
 
 const webAndAppServicesAvailable = false;
+// Resume the brand introduction by setting this flag to true.
+const focusBrandAvailable = false;
 
 const navLinks: NavigationLink[] = [
   { label:"サービス", id:"services", main:true },
   { label:"制作サンプル", id:"works", main:true },
-  { label:"自社ブランド", id:"brands" },
+  ...(focusBrandAvailable ? [{ label:"自社ブランド", id:"brands" }] : []),
   { label:"ご依頼の流れ", id:"flow" },
   { label:"会社概要", id:"about", main:true },
   { label:"由来", id:"origin" },
@@ -1102,7 +1104,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
   if (page === "diagrams") return <DiagramSamplesPage onBack={() => goToPage("home")} />;
   if (page === "meishi") return <MeishiPage onBack={() => goToPage("home")} onContact={() => openHomeSection("contact")} />;
   if (page === "package") return <PackagePage onBack={() => goToPage("home")} onContact={() => openHomeSection("contact")} />;
-  if (page === "focus") return <FocusPage onBack={() => goToPage("home")} />;
+  if (focusBrandAvailable && page === "focus") return <FocusPage onBack={() => goToPage("home")} />;
 
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }); setMenuOpen(false); };
   const renderNavLink = (link: NavigationLink, className: string) => {
@@ -1267,7 +1269,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
       </section>
 
       {/* ── 自社ブランド FOCUS ── */}
-      <section id="brands" className="hm-brand" onClick={() => goToPage("focus")}>
+      {focusBrandAvailable && <section id="brands" className="hm-brand" onClick={() => goToPage("focus")}>
         <div className="hm-wrap hm-brand-grid">
           <div className="hm-brand-text">
             <p className="hm-brand-label">YOICHIの自社ブランド</p>
@@ -1280,7 +1282,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
             <img src={focusProducts} alt="FOCUSのTシャツとパッケージ" />
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── 料金・ご依頼について／ご依頼の流れ ── */}
       <section id="flow" className="hm-section">

@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import yoichiLogo from "../assets/yoichi-logo.png";
 import meishiImg from "../assets/meishi.png";
-import sakuraBoxImg from "../assets/sakura-box-ad.png";
+import sakuraBoxImg from "../assets/package-sakura-concept.jpg";
+import cosmeticsPackageImg from "../assets/package-cosmetics-concept.jpg";
 import meishiSampleImg from "../assets/meishi-sample.png";
 import samplesHeroImg from "../assets/samples-hero.png";
 import bannerCafe from "../assets/banner-cafe.png";
@@ -50,7 +51,7 @@ import tmpl03 from "../assets/tmpl-03.png";
 import tmpl04 from "../assets/tmpl-04.png";
 import tmpl05 from "../assets/tmpl-05.png";
 import keychainPhoto from "../assets/keychain-photo.jpg";
-import goodsCollage from "../assets/goods-collage.png";
+import goodsCollage from "../assets/goods-modern-concept.jpg";
 import layout01 from "../assets/layout-01.png";
 import layout02 from "../assets/layout-02.png";
 import layout03 from "../assets/layout-03.png";
@@ -67,11 +68,11 @@ import representativePhoto from "../assets/representative.jpg";
 import heroProducts from "../assets/hero-products.jpg";
 import serviceBrand from "../assets/service-brand.jpg";
 import serviceWeb from "../assets/service-web.jpg";
-import servicePackage from "../assets/service-package.jpg";
+import servicePackage from "../assets/package-collection-concept.jpg";
 import serviceDocument from "../assets/service-document.jpg";
 import sampleCard from "../assets/sample-card.jpg";
 import sampleWeb from "../assets/sample-web.jpg";
-import samplePackage from "../assets/sample-package.jpg";
+import samplePackage from "../assets/package-sakura-concept.jpg";
 import focusProducts from "../assets/focus-products.jpg";
 import businessMatchingImg from "../assets/business-matching.jpg";
 import digitalSupportPhoto from "../assets/digital-support.webp";
@@ -257,10 +258,10 @@ function FocusPage({ onBack }) {
 function GoodsSamplesPage({ onBack }) {
   const goodsItems = [
     { icon:"🔑", title:"アクリルキーホルダー", desc:"丸型・四角型の2パターン。桜モチーフやブランドロゴを入れたオリジナルデザイン。透明アクリルで軽量&高発色。ノベルティや記念品に人気です。", tag:"キーホルダー" },
-    { icon:"👜", title:"トートバッグ", desc:"ナチュラルなキャンバス地にタイポグラフィをあしらったデザイン。5色のカラーバリエーション展開。イベント配布やショップバッグに最適。", tag:"トートバッグ" },
-    { icon:"☕", title:"マグカップ", desc:"モーニング用とカフェ風の2デザイン。オリジナルメッセージやロゴを入れて、世界にひとつだけのマグカップを制作できます。", tag:"マグカップ" },
-    { icon:"🏷️", title:"丸型ステッカー", desc:"漢字×カラーの和モダンなステッカーセット。ノートPC・スマホ・手帳にぴったりのサイズ感。6種のモチーフから選べます。", tag:"ステッカー" },
-    { icon:"📱", title:"スマホケース", desc:"桜フラワー・ゴールドジオメトリック・クロスラインの3パターン。iPhone/Android対応。クリアケースで端末デザインも活かせます。", tag:"スマホケース" },
+    { icon:"👜", title:"トートバッグ", desc:"ナチュラルなキャンバス地に和柄やロゴをあしらったデザイン案。イベント配布やショップバッグ向けにご提案します。", tag:"トートバッグ" },
+    { icon:"☕", title:"マグカップ", desc:"青海波や麻の葉など、和柄と色の組み合わせをご提案。オリジナルメッセージやロゴをあしらったデザインもご相談いただけます。", tag:"マグカップ" },
+    { icon:"🏷️", title:"丸型ステッカー", desc:"桜や麻の葉をモチーフにした、上品な和モダンデザイン案。ノートPC・スマホ・手帳など用途に合わせてご提案します。", tag:"ステッカー" },
+    { icon:"📱", title:"スマホケース", desc:"和柄や幾何学模様を取り入れたデザイン案。機種やケース素材に応じてご相談いただけます。", tag:"スマホケース" },
   ];
 
   return (
@@ -321,10 +322,10 @@ function GoodsSamplesPage({ onBack }) {
         <div style={{ background:C.bg, padding:"4rem 1.5rem" }}>
           <div style={{ maxWidth:1100, margin:"0 auto" }}>
             <SectionHeading en="DESIGN SAMPLES" ja="雑貨デザインサンプル" />
-            <p style={{ textAlign:"center", color:"#555", marginBottom:"3rem", lineHeight:1.9 }}>キーホルダー以外にも、さまざまな雑貨のデザインに対応しています。<br />下記はYOICHIが制作したデザインサンプルの一覧です。</p>
+            <p style={{ textAlign:"center", color:"#555", marginBottom:"3rem", lineHeight:1.9 }}>キーホルダー以外にも、さまざまな雑貨のデザインに対応しています。<br />下記は和モダンのデザイン提案イメージです（AIによる試作イメージ・現物ではありません）。</p>
 
             <div className="anim-item" style={{ background:C.white, border:`1px solid ${C.border}`, overflow:"hidden", marginBottom:"3rem" }}>
-              <img src={goodsCollage} alt="YOICHIの雑貨デザインサンプル一覧" style={{ width:"100%", display:"block" }} />
+              <img src={goodsCollage} alt="和柄のトートバッグ・マグカップ・キーホルダー・ステッカー・スマホケースのデザインイメージ" style={{ width:"100%", display:"block" }} />
             </div>
 
             <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,280px),1fr))", gap:"1.5rem" }}>
@@ -705,7 +706,8 @@ function SamplesPage({ onBack, onContact }: { onBack: () => void; onContact: () 
   ];
   const allSamples = [
     { img: meishiSampleImg, tag:"名刺", title:"シンプルと高級感を両立したデザイン", desc:"Hair Salon向けのシンプルかつ高級感のある名刺デザイン。" },
-    { img: sakuraBoxImg, tag:"パッケージ", title:"桜が届ける、春の贈りもの", desc:"春の季節に合わせた桜模様のギフトボックスデザイン。" },
+    { img: sakuraBoxImg, tag:"パッケージ", title:"桜が届ける、春の贈りもの", desc:"桜模様と金箔風の装飾を組み合わせたギフトボックスのデザインイメージ。" },
+    { img: cosmeticsPackageImg, tag:"パッケージ", title:"上質さを伝えるコスメパッケージ", desc:"黒・生成り・金を基調とした化粧品のパッケージデザインイメージ。" },
     { img: sample01, tag:"招待状", title:"ウェディング招待状", desc:"上品なゴールドのフレームで特別な日を演出する招待状デザイン。" },
     { img: sample02, tag:"ショップカード", title:"和菓子ショップカード", desc:"伝統的な和の雰囲気を活かした老舗和菓子店のショップカード。" },
     { img: sample03, tag:"ポスター", title:"スポーツイベントポスター", desc:"ダイナミックなレイアウトでイベントの活力を伝えるポスター。" },
@@ -768,12 +770,19 @@ function PackagePage({ onBack, onContact }) {
       </header>
 
       <div style={{ paddingTop:"5rem" }}>
-        <div style={{ maxWidth:700, margin:"0 auto", padding:"2rem 1.5rem" }}>
-          <img
-            src={sakuraBoxImg}
-            alt="桜のパッケージデザイン"
-            style={{ width:"100%", display:"block", boxShadow:"0 8px 40px rgba(0,0,0,0.12)" }}
-          />
+        <div style={{ maxWidth:1000, margin:"0 auto", padding:"2rem 1.5rem" }}>
+          <p style={{ textAlign:"center", fontSize:"0.8rem", color:"#777", letterSpacing:"0.12em", marginBottom:"1.4rem" }}>DESIGN CONCEPTS ｜ AIによる制作イメージ（現物ではありません）</p>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,340px),1fr))", gap:"1.5rem" }}>
+            {[
+              { img:sakuraBoxImg, title:"桜が届ける、春の贈りもの", desc:"季節感と上品さを表現したギフトボックス" },
+              { img:cosmeticsPackageImg, title:"上質さを伝える、コスメパッケージ", desc:"素材の質感と金箔風のアクセントを活かした化粧品パッケージ" },
+            ].map(sample => (
+              <figure key={sample.title} style={{ margin:0, background:"#fff", overflow:"hidden", boxShadow:"0 8px 30px rgba(0,0,0,0.08)" }}>
+                <img src={sample.img} alt={sample.title + "のデザインイメージ"} style={{ width:"100%", display:"block", aspectRatio:"16/10", objectFit:"cover" }} />
+                <figcaption style={{ padding:"1rem 1.2rem" }}><h3 style={{ fontSize:"1.05rem", fontWeight:500, color:C.dark }}>{sample.title}</h3><p style={{ fontSize:"0.85rem", color:"#777", marginTop:"0.4rem", lineHeight:1.8 }}>{sample.desc}</p></figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
 
         <div style={{ background:"#fff", padding:"5rem 1.5rem", position:"relative" }}>

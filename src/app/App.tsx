@@ -1008,6 +1008,8 @@ type SitePage = "home" | "digital-support" | "business-matching" | "philosophy";
 const webAndAppServicesAvailable = false;
 // Resume the brand introduction by setting this flag to true.
 const focusBrandAvailable = false;
+// Resume the document and diagram service by setting this flag to true.
+const documentDesignAvailable = false;
 
 const navLinks: NavigationLink[] = [
   { label:"サービス", id:"services", main:true },
@@ -1098,10 +1100,10 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
     if (page === "websamples") return <WebSamplesPage onBack={() => goToPage("home")} />;
     if (page === "appsamples") return <AppSamplesPage onBack={() => goToPage("home")} />;
   }
-  if (page === "templates") return <TemplateSamplesPage onBack={() => goToPage("home")} />;
+  if (documentDesignAvailable && page === "templates") return <TemplateSamplesPage onBack={() => goToPage("home")} />;
   if (page === "goods") return <GoodsSamplesPage onBack={() => goToPage("home")} />;
-  if (page === "layouts") return <LayoutSamplesPage onBack={() => goToPage("home")} />;
-  if (page === "diagrams") return <DiagramSamplesPage onBack={() => goToPage("home")} />;
+  if (documentDesignAvailable && page === "layouts") return <LayoutSamplesPage onBack={() => goToPage("home")} />;
+  if (documentDesignAvailable && page === "diagrams") return <DiagramSamplesPage onBack={() => goToPage("home")} />;
   if (page === "meishi") return <MeishiPage onBack={() => goToPage("home")} onContact={() => openHomeSection("contact")} />;
   if (page === "package") return <PackagePage onBack={() => goToPage("home")} onContact={() => openHomeSection("contact")} />;
   if (focusBrandAvailable && page === "focus") return <FocusPage onBack={() => goToPage("home")} />;
@@ -1133,12 +1135,12 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
     { title:"ブランド・広告デザイン", img:serviceBrand, pos:"center", desc:"事業の想いを、視覚的に伝えるブランドデザインを制作します。", links:[["ロゴ","logos"],["名刺","meishi"],["バナー","banners"]] },
     ...(webAndAppServicesAvailable ? [{ title:"Web・アプリ", img:serviceWeb, pos:"center", desc:"伝わる構成と美しいデザインで、使いやすいWeb・アプリを制作します。", links:[["Webサイト","websamples"],["UI/UX","uiux"],["アプリ","appsamples"]] }] : []),
     { title:"パッケージ・商品デザイン", img:servicePackage, pos:"center", desc:"商品の魅力を引き立てる、オリジナルのパッケージや雑貨をデザインします。", links:[["パッケージ","package"],["雑貨","goods"]] },
-    { title:"資料・図解デザイン", img:serviceDocument, pos:"center", desc:"複雑な情報を、わかりやすく美しく伝える資料・図解を制作します。", links:[["レイアウト","layouts"],["テンプレート","templates"],["図解","diagrams"]] },
+    ...(documentDesignAvailable ? [{ title:"資料・図解デザイン", img:serviceDocument, pos:"center", desc:"複雑な情報を、わかりやすく美しく伝える資料・図解を制作します。", links:[["レイアウト","layouts"],["テンプレート","templates"],["図解","diagrams"]] }] : []),
   ];
   const sampleCards = [
     { label:"名刺デザイン", img:sampleCard, pos:"center", page:"meishi" },
     { label:"パッケージ", img:samplePackage, pos:"center", page:"package" },
-    { label:"図解デザイン", img:diagram01, pos:"center", page:"diagrams" },
+    ...(documentDesignAvailable ? [{ label:"図解デザイン", img:diagram01, pos:"center", page:"diagrams" }] : []),
     ...(webAndAppServicesAvailable ? [{ label:"Webサイト", img:sampleWeb, pos:"center", page:"websamples" }] : []),
   ];
   const serviceLinks = [
@@ -1594,7 +1596,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
         .hm-note{text-align:center;color:#857a74;font-size:0.85rem;letter-spacing:0.08em;margin-top:2rem;}
 
         /* サービス */
-        .hm-svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;}
+        .hm-svc-grid{display:grid;grid-template-columns:repeat(${Math.min(3, serviceCards.length)},minmax(0,1fr));gap:1.4rem;}
         .hm-svc{display:grid;grid-template-rows:auto 1fr;min-width:0;background:#fff;border:1px solid #ece4d9;cursor:pointer;transition:box-shadow .3s,transform .3s;}
         .hm-service-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.4rem;}
         .hm-service-links .hm-svc{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:1fr;}
@@ -1613,7 +1615,7 @@ export default function App({ sitePage = "home" }: { sitePage?: SitePage }) {
         .hm-more{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.82rem;letter-spacing:0.14em;color:${C.primary};}
 
         /* サンプル */
-        .hm-sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+        .hm-sample-grid{display:grid;grid-template-columns:repeat(${Math.min(3, sampleCards.length)},minmax(0,1fr));gap:1.4rem;}
         .hm-sample{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;}
         .hm-sample-img{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#f1ebe3;}
         .hm-sample-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}

@@ -1,25 +1,19 @@
 import { useState, useEffect, useRef } from "react";
 import yoichiLogo from "../assets/yoichi-logo.png";
-import meishiImg from "../assets/meishi.png";
+import meishiImg from "../assets/brand-kasane-card.jpg";
 import sakuraBoxImg from "../assets/package-sakura-concept.jpg";
 import cosmeticsPackageImg from "../assets/package-cosmetics-concept.jpg";
-import meishiSampleImg from "../assets/meishi-sample.png";
+import meishiSampleImg from "../assets/brand-mori-card.jpg";
 import samplesHeroImg from "../assets/samples-hero.png";
-import bannerCafe from "../assets/banner-cafe.png";
-import bannerSale from "../assets/banner-sale.png";
-import bannerRestaurant from "../assets/banner-restaurant.png";
-import bannerSalon from "../assets/banner-salon.png";
-import bannerEc from "../assets/banner-ec.png";
-import logo01 from "../assets/logo-01.png";
-import logo02 from "../assets/logo-02.png";
-import logo03 from "../assets/logo-03.png";
-import logo04 from "../assets/logo-04.png";
-import logo05 from "../assets/logo-05.png";
-import logo06 from "../assets/logo-06.png";
-import logo07 from "../assets/logo-07.png";
-import logo08 from "../assets/logo-08.png";
-import logo09 from "../assets/logo-09.png";
-import logo10 from "../assets/logo-10.png";
+import bannerCafe from "../assets/ad-concept-cafe.jpg";
+import bannerRestaurant from "../assets/ad-concept-restaurant.jpg";
+import bannerSalon from "../assets/ad-concept-salon.jpg";
+import bannerEc from "../assets/ad-concept-cosmetics.jpg";
+import logo01 from "../assets/logo-concept-komore.jpg";
+import logo02 from "../assets/logo-concept-lumea.jpg";
+import logo03 from "../assets/logo-concept-axis.jpg";
+import logo04 from "../assets/logo-concept-mori.jpg";
+import brandIdentity from "../assets/brand-identity-concept.jpg";
 import uiux01 from "../assets/uiux-01.png";
 import uiux02 from "../assets/uiux-02.png";
 import uiux03 from "../assets/uiux-03.png";
@@ -66,11 +60,11 @@ import focusLogo from "../assets/focus-logo.png";
 import focusSymbol from "../assets/focus-symbol.png";
 import representativePhoto from "../assets/representative.jpg";
 import heroProducts from "../assets/hero-products.jpg";
-import serviceBrand from "../assets/service-brand.jpg";
+import serviceBrand from "../assets/brand-collection-concept.jpg";
 import serviceWeb from "../assets/service-web.jpg";
 import servicePackage from "../assets/package-collection-concept.jpg";
 import serviceDocument from "../assets/service-document.jpg";
-import sampleCard from "../assets/sample-card.jpg";
+import sampleCard from "../assets/brand-kasane-card.jpg";
 import sampleWeb from "../assets/sample-web.jpg";
 import samplePackage from "../assets/package-sakura-concept.jpg";
 import focusProducts from "../assets/focus-products.jpg";
@@ -589,16 +583,11 @@ function UiuxSamplesPage({ onBack }) {
 // ── ロゴサンプルページ ──
 function LogoSamplesPage({ onBack }) {
   const logos = [
-    { img: logo01, title: "ミニマル・サークル", desc: "カフェ・コーヒーショップ向け", tag: "カフェ" },
-    { img: logo02, title: "和風・家紋スタイル", desc: "和菓子・旅館・伝統工芸向け", tag: "和風" },
-    { img: logo03, title: "シャープ・モダン", desc: "IT・テック企業向け", tag: "テック" },
-    { img: logo04, title: "エレガント・ゴールド", desc: "美容室・ジュエリー向け", tag: "美容" },
-    { img: logo05, title: "ナチュラル・リーフ", desc: "オーガニック・自然食品向け", tag: "ナチュラル" },
-    { img: logo06, title: "太字・インパクト", desc: "ジム・スポーツ・アパレル向け", tag: "スポーツ" },
-    { img: logo07, title: "幾何学・ヘキサゴン", desc: "建築・不動産向け", tag: "建築" },
-    { img: logo08, title: "ポップ・カラフル", desc: "写真スタジオ・キッズ向け", tag: "キッズ" },
-    { img: logo09, title: "高級・モノグラム", desc: "ホテル・レストラン・ブランド向け", tag: "高級" },
-    { img: logo10, title: "和モダン・日本茶", desc: "和食・日本茶カフェ向け", tag: "和風" },
+    { img: logo01, title: "ナチュラル・和モダン", desc: "日本茶・自然食品向けのリーフモチーフ。", tag: "ナチュラル" },
+    { img: logo02, title: "エレガント・ゴールド", desc: "美容・ライフスタイルブランド向けの繊細なシンボル。", tag: "美容" },
+    { img: logo03, title: "モダン・ジオメトリック", desc: "建築・不動産・企業向けのシャープなロゴ。", tag: "企業" },
+    { img: logo04, title: "温もりのあるサークル", desc: "カフェ・飲食店向けの親しみやすいマーク。", tag: "飲食店" },
+    { img: brandIdentity, title: "トータル・ブランドデザイン", desc: "ロゴから名刺・看板まで統一した世界観の提案。", tag: "ブランディング" },
   ];
   return (
     <div className="page-animate" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Georgia','Hiragino Mincho ProN',serif", color:C.dark }}>
@@ -612,7 +601,7 @@ function LogoSamplesPage({ onBack }) {
       </header>
       <div style={{ padding:"7rem 1.5rem 5rem", maxWidth:1200, margin:"0 auto" }}>
         <SectionHeading en="LOGO DESIGN SAMPLES" ja="ロゴデザインサンプル" />
-        <p style={{ textAlign:"center", color:"#555", marginBottom:"4rem", lineHeight:1.9 }}>さまざまな業種・テイストに対応したロゴデザインのサンプルです。<br />お客様のブランドに合わせたオリジナルロゴを制作いたします。</p>
+        <p style={{ textAlign:"center", color:"#555", marginBottom:"4rem", lineHeight:1.9 }}>AIによるロゴデザインの提案イメージです（実際の制作実績ではありません）。<br />お客様のブランドに合わせたオリジナルロゴを制作いたします。</p>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,280px),1fr))", gap:"2rem" }}>
           {logos.map((l, i) => (
             <div key={i} style={{ background:C.white, border:`1px solid ${C.border}`, overflow:"hidden", transition:"all 0.3s" }}
@@ -647,11 +636,10 @@ function LogoSamplesPage({ onBack }) {
 // ── バナーサンプルページ ──
 function BannerSamplesPage({ onBack }) {
   const banners = [
-    { img: bannerCafe, title: "カフェ・オープン告知", desc: "ダーク×ゴールドの高級感あるデザイン。新規オープンの雰囲気を演出。", tag: "飲食店" },
-    { img: bannerSale, title: "スプリングセール", desc: "赤×白のストライプで目を引くセールバナー。期間限定感を強調。", tag: "セール" },
-    { img: bannerRestaurant, title: "和風レストラン", desc: "伝統的な和のテイストで高級感を演出。菱形パターンと金の装飾。", tag: "飲食店" },
-    { img: bannerSalon, title: "ヘアサロン", desc: "モノトーン×ゴールドの洗練されたデザイン。美容室の上品さを表現。", tag: "美容" },
-    { img: bannerEc, title: "ECサイト・新商品", desc: "ネイビー×ホワイトのクリーンなデザイン。商品カード付きで見やすく。", tag: "EC" },
+    { img: bannerCafe, title: "カフェ・オープン告知", desc: "木漏れ日とコーヒーの写真で、足を運びたくなる空間を表現。", tag: "飲食店" },
+    { img: bannerRestaurant, title: "和食・季節のメニュー", desc: "料理の魅力と季節感を引き立てる、上品な広告デザイン。", tag: "飲食店" },
+    { img: bannerSalon, title: "ヘアサロン・スタイル提案", desc: "自然な質感と余白を活かし、新しいヘアスタイルを訴求。", tag: "美容" },
+    { img: bannerEc, title: "コスメ・新商品告知", desc: "光と質感で商品の上質さを伝えるEC・SNS広告イメージ。", tag: "EC" },
   ];
   return (
     <div className="page-animate" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Georgia','Hiragino Mincho ProN',serif", color:C.dark }}>
@@ -665,7 +653,7 @@ function BannerSamplesPage({ onBack }) {
       </header>
       <div style={{ padding:"7rem 1.5rem 5rem", maxWidth:1000, margin:"0 auto" }}>
         <SectionHeading en="BANNER DESIGN SAMPLES" ja="バナーデザインサンプル" />
-        <p style={{ textAlign:"center", color:"#555", marginBottom:"4rem", lineHeight:1.9 }}>YOICHIが制作した広告バナーのイメージサンプルです。<br />お客様のご要望に合わせてオリジナルデザインを制作いたします。</p>
+        <p style={{ textAlign:"center", color:"#555", marginBottom:"4rem", lineHeight:1.9 }}>AIによる広告バナーの提案イメージです（実際の制作実績ではありません）。<br />お客様のご要望に合わせてオリジナルデザインを制作いたします。</p>
         <div style={{ display:"flex", flexDirection:"column", gap:"3rem" }}>
           {banners.map((b, i) => (
             <div key={i} style={{ background:C.white, border:`1px solid ${C.border}`, overflow:"hidden", transition:"all 0.3s" }}
@@ -705,20 +693,24 @@ function SamplesPage({ onBack, onContact }: { onBack: () => void; onContact: () 
     { label:"パッケージ・ブランド", tags:["パッケージ", "ブランディング"] },
   ];
   const allSamples = [
-    { img: meishiSampleImg, tag:"名刺", title:"シンプルと高級感を両立したデザイン", desc:"Hair Salon向けのシンプルかつ高級感のある名刺デザイン。" },
+    { img: meishiSampleImg, tag:"名刺", title:"温もりを伝えるカフェカード", desc:"生成りとテラコッタの配色を使ったカフェ向けカードのデザインイメージ。" },
     { img: sakuraBoxImg, tag:"パッケージ", title:"桜が届ける、春の贈りもの", desc:"桜模様と金箔風の装飾を組み合わせたギフトボックスのデザインイメージ。" },
     { img: cosmeticsPackageImg, tag:"パッケージ", title:"上質さを伝えるコスメパッケージ", desc:"黒・生成り・金を基調とした化粧品のパッケージデザインイメージ。" },
     { img: sample01, tag:"招待状", title:"ウェディング招待状", desc:"上品なゴールドのフレームで特別な日を演出する招待状デザイン。" },
     { img: sample02, tag:"ショップカード", title:"和菓子ショップカード", desc:"伝統的な和の雰囲気を活かした老舗和菓子店のショップカード。" },
     { img: sample03, tag:"ポスター", title:"スポーツイベントポスター", desc:"ダイナミックなレイアウトでイベントの活力を伝えるポスター。" },
-    { img: sample04, tag:"ブランディング", title:"ナチュラルコスメ", desc:"自然派コスメブランドの世界観を表現したブランディングデザイン。" },
+    { img: brandIdentity, tag:"ブランディング", title:"統一感のあるブランドデザイン", desc:"名刺・ロゴ・看板まで統一したブランドのデザインイメージ。" },
+    { img: bannerCafe, tag:"ポスター", title:"カフェのオープン告知", desc:"光とコーヒーの質感を活かした広告イメージ。" },
+    { img: bannerRestaurant, tag:"メニュー", title:"季節の和食メニュー", desc:"料理の魅力を引き立てる広告イメージ。" },
+    { img: bannerSalon, tag:"ポスター", title:"ヘアサロン広告", desc:"自然な質感と余白を活かした広告イメージ。" },
+    { img: bannerEc, tag:"ポスター", title:"新商品の広告", desc:"光と質感でコスメの上質さを伝える広告イメージ。" },
     { img: sample05, tag:"チラシ", title:"音楽教室チラシ", desc:"楽しさと本格的なレッスン内容を伝える音楽教室のチラシ。" },
     { img: sample06, tag:"チラシ", title:"不動産チラシ", desc:"物件の魅力を分かりやすく伝える不動産広告デザイン。" },
     { img: sample07, tag:"メニュー", title:"カフェメニューデザイン", desc:"木漏れ日のような温かさを感じるカフェのメニュー表。" },
     { img: sample08, tag:"フライヤー", title:"ヨガスタジオフライヤー", desc:"穏やかで心地よい雰囲気を伝えるヨガスタジオのフライヤー。" },
     { img: sample09, tag:"ポスター", title:"テックカンファレンス", desc:"先進的なテクノロジーイベントのポスターデザイン。" },
     { img: sample10, tag:"チラシ", title:"ペットサロンチラシ", desc:"かわいさと信頼感を両立したペットサロンの広告デザイン。" },
-    { img: meishiImg, tag:"名刺", title:"あなたの想いをこの一枚に", desc:"こだわりの名刺をYOICHIで。お客様のブランドを一枚に凝縮。" },
+    { img: meishiImg, tag:"名刺", title:"黒と金の上質な名刺", desc:"金箔風の幾何学模様を使った名刺のデザインイメージ。" },
   ];
   const activeTags = categories.find(item => item.label === category)?.tags;
   const samples = activeTags?.length ? allSamples.filter(sample => activeTags.includes(sample.tag)) : allSamples;
@@ -849,10 +841,16 @@ function MeishiPage({ onBack, onContact }) {
 
       <div style={{ paddingTop:"6rem" }}>
         <div style={{ maxWidth:800, margin:"0 auto", padding:"2rem 1.5rem 4rem" }}>
-          <div style={{ position:"relative" }}>
-            <div style={{ position:"absolute", top:-12, left:-12, right:12, bottom:12, border:`2px solid ${C.accent}`, opacity:0.3 }} />
-            <img src={meishiImg} alt="こだわりの名刺をYOICHIで" style={{ width:"100%", display:"block", position:"relative" }} />
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,320px),1fr))", gap:"1.5rem" }}>
+            {[
+              { img:meishiImg, label:"黒と金の上質な名刺" },
+              { img:meishiSampleImg, label:"温もりを伝えるカフェカード" },
+            ].map(item => <figure key={item.label} style={{ margin:0 }}>
+              <img src={item.img} alt={item.label} style={{ width:"100%", display:"block" }} />
+              <figcaption style={{ color:C.bg, fontSize:"0.9rem", marginTop:"0.7rem", textAlign:"center" }}>{item.label}</figcaption>
+            </figure>)}
           </div>
+          <p style={{ color:C.bg, textAlign:"center", fontSize:"0.8rem", marginTop:"1rem" }}>AIによるデザイン提案イメージ（現物・実績ではありません）</p>
         </div>
 
         <div style={{ background:C.bg, padding:"5rem 1.5rem", position:"relative" }}>
